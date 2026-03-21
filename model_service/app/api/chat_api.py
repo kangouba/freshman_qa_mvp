@@ -3,6 +3,7 @@
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
+import asyncio
 
 from model_service.app.api.knowledge_base_api import SearchResult
 
@@ -19,9 +20,11 @@ async def get_qa_engine():
     global qa_engine
     if qa_engine is None:
         try:
+            def _init_engine():
+                return QAEngine(llm_config={"use_llm": True})
             # 创建问答引擎实例，使用配置中指定的参数
-            qa_engine = QAEngine(llm_config={"use_llm": False})  # 初始不加载LLM
-            print("问答引擎（无LLM）初始化成功！")
+            qa_engine = await asyncio.to_thread(_init_engine)  # 初始加载LLM
+            print("问答引擎（含LLM）初始化成功！")
         except Exception as e:
             print(f"问答引擎初始化失败: {e}")
             raise RuntimeError(f"Failed to initialize QA engine: {str(e)}")
@@ -78,15 +81,23 @@ async def chat(request: ChatRequest):
         聊天响应
     """
     try:
-        # 获取问答引擎实例
-        engine = await get_qa_engine()
-        
-        result = engine.process_query(
-            query=request.query,
-            history=request.history,
-            use_knowledge_base=request.use_knowledge_base,
-            top_k=request.top_k
-        )
+        async def _do_chat():
+            # 获取问答引擎实例
+            engine = await get_qa_engine()
+            
+            def _process():
+                return engine.process_query(
+                    query=request.query,
+                    history=request.history,
+                    use_knowledge_base=request.use_knowledge_base,
+                    top_k=request.top_k
+                )
+            
+            # 使用多线程避免阻塞事件循环
+            return await asyncio.to_thread(_process)
+            
+        # 设置 30 秒超时等待
+        result = await asyncio.wait_for(_do_chat(), timeout=30.0)
         
         return ChatResponse(
             answer=result["answer"],
@@ -95,6 +106,8 @@ async def chat(request: ChatRequest):
             context=result["context"],
             history=result["history"]
         )
+    except asyncio.TimeoutError:
+        raise HTTPException(status_code=504, detail="请求处理超时（模型可能正在加载配置或需要更多生成计算时间，请稍后再试）。")
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"聊天处理失败: {str(e)}")
 

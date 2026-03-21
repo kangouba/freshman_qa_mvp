@@ -83,6 +83,72 @@ class QAEngine:
             if use_knowledge_base and self.vector_retrieval:
                 knowledge_sources = self.vector_retrieval.search_with_scores(query, top_k=current_top_k)
                 context = [item["text"] for item in knowledge_sources]
+
+                # 如果知识库没有检索到结果或最高相似度太低，认为无法找到相关回答
+                if not knowledge_sources:
+                    # 若无检索结果，优先交由 LLM 回答（若启用并可用），否则返回未找到提示
+                    if self.use_llm:
+                        try:
+                            if not self.llm_manager:
+                                # 尝试懒加载 LLM 管理器
+                                self.llm_manager = LLMManager()
+                            prompt = self.generate_prompt(query, [])
+                            raw_ans = self.llm_manager.generate_text(prompt)
+                            ans = self.optimize_answer(raw_ans, [], query)
+                            chat_history.append({"role": "user", "content": query})
+                            chat_history.append({"role": "assistant", "content": ans})
+                            return {
+                                "answer": ans,
+                                "source": "LLM",
+                                "confidence": 0.5,
+                                "context": [],
+                                "history": chat_history
+                            }
+                        except Exception as e:
+                            # 如果 LLM 不可用，回退到未找到提示
+                            print(f"LLM 回答失败，回退到未找到提示: {e}")
+                    chat_history.append({"role": "user", "content": query})
+                    chat_history.append({"role": "assistant", "content": "未找到相关回答"})
+                    return {
+                        "answer": "未找到相关回答",
+                        "source": "知识库",
+                        "confidence": 0.0,
+                        "context": [],
+                        "history": chat_history
+                    }
+
+                # 判定相似度阈值（若最高分太低也视为无匹配）
+                top_score = max(item.get("score", 0.0) for item in knowledge_sources)
+                if top_score < 0.2:
+                    # 若配置允许使用 LLM，交由 LLM 回答并标注为回退
+                    if self.use_llm:
+                        try:
+                            if not self.llm_manager:
+                                self.llm_manager = LLMManager()
+                            prompt = self.generate_prompt(query, []) + "\n\n注意：知识库未命中，请基于常识回答。"
+                            raw_ans = self.llm_manager.generate_text(prompt)
+                            ans = self.optimize_answer(raw_ans, [], query)
+                            chat_history.append({"role": "user", "content": query})
+                            chat_history.append({"role": "assistant", "content": ans})
+                            return {
+                                "answer": ans,
+                                "source": "LLM (fallback)",
+                                "confidence": float(top_score),
+                                "context": [],
+                                "history": chat_history
+                            }
+                        except Exception as e:
+                            print(f"LLM 回退失败: {e}")
+                    # 否则返回未找到提示
+                    chat_history.append({"role": "user", "content": query})
+                    chat_history.append({"role": "assistant", "content": "未找到相关回答"})
+                    return {
+                        "answer": "未找到相关回答",
+                        "source": "知识库",
+                        "confidence": float(top_score),
+                        "context": [],
+                        "history": chat_history
+                    }
             
             # 生成回答
             answer = self._generate_answer(query, context, chat_history)
@@ -122,21 +188,25 @@ class QAEngine:
         返回:
             str: 生成的回答
         """
+        # 如果没有LLM，直接返回上下文信息并做规范化
         if not self.llm_manager:
-            # 如果没有LLM，直接返回上下文信息
-            return " ".join(context[:2]) if context else "暂未查询到相关信息"
-        
+            raw = " ".join(context[:2]) if context else "暂未查询到相关信息"
+            return self.optimize_answer(raw, context, query)
+
         # 生成提示词
         prompt = self.generate_prompt(query, context, history)
-        
-        # 调用LLM生成回答
+
+        # 调用LLM生成回答并做规范化
         try:
             response = self.llm_manager.generate_text(prompt)
-            return response
+            # 使用 optimize_answer 做后处理，确保格式简洁、与上下文匹配
+            optimized = self.optimize_answer(response, context, query)
+            return optimized
         except Exception as e:
             print(f"LLM生成回答失败: {e}")
-            # 如果LLM调用失败，返回上下文信息
-            return " ".join(context[:2]) if context else "暂未查询到相关信息"
+            # 如果LLM调用失败，返回并规范化上下文信息
+            raw = " ".join(context[:2]) if context else "暂未查询到相关信息"
+            return self.optimize_answer(raw, context, query)
     
     def generate_prompt(self, query: str, context: List[str], history: List[Dict[str, str]]) -> str:
         """生成LLM提示词
@@ -265,7 +335,7 @@ class QAEngine:
         query_similarity = self._calculate_semantic_similarity(answer, query)
         
         # 如果回答与上下文或查询的相似度太低，优化回答
-        if context and (context_similarity < 0.3 or query_similarity < 0.4):
+        if context and (context_similarity < 0.1): # 放宽阈值，避免误杀动态生成的好文本
             # 从上下文中提取关键信息构建回答
             key_points = []
             for item in context:

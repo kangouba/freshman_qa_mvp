@@ -5,15 +5,32 @@ const props = defineProps({
   settings: {
     type: Object,
     default: () => ({
+      // 聊天设置
       useKnowledgeBase: true,
+      
+      // 语音设置
       enableVoiceRecognition: false,
       enableVoiceSynthesis: false,
-      voiceSpeed: 1.0
+      voiceSpeed: 1.0,
+      
+      // 界面设置
+      theme: 'light',
+      fontSize: 'medium',
+      chatBubbleStyle: 'default',
+      
+      // 通知设置
+      enableNotifications: true,
+      enableSoundEffects: true,
+      
+      // 功能设置
+      autoSaveHistory: true,
+      showReplySource: true,
+      replySpeed: 'normal'
     })
   }
 })
 
-const emit = defineEmits(['update:settings'])
+const emit = defineEmits(['update:settings', 'clear-history'])
 
 const localSettings = ref({ ...props.settings })
 
@@ -28,12 +45,44 @@ const toggleSetting = (key) => {
 const updateVoiceSpeed = (value) => {
   localSettings.value.voiceSpeed = parseFloat(value)
 }
+
+const clearChatHistory = () => {
+  if (confirm('确定要清除所有聊天历史吗？此操作不可恢复。')) {
+    emit('clear-history')
+  }
+}
+
+const updateTheme = (theme) => {
+  localSettings.value.theme = theme
+  // 应用主题
+  document.body.setAttribute('data-theme', theme)
+}
+
+const updateFontSize = (size) => {
+  localSettings.value.fontSize = size
+  // 应用字体大小
+  document.body.setAttribute('data-font-size', size)
+}
+
+const updateChatBubbleStyle = (style) => {
+  localSettings.value.chatBubbleStyle = style
+  // 应用聊天气泡样式
+  document.body.setAttribute('data-chat-style', style)
+}
+
+const updateReplySpeed = (speed) => {
+  localSettings.value.replySpeed = speed
+}
 </script>
 
 <template>
   <div class="settings-panel">
-    <h3 class="settings-title">设置</h3>
+    <div class="settings-header">
+      <h3 class="settings-title">设置</h3>
+      <button class="close-btn" @click="$emit('close')">×</button>
+    </div>
     
+    <!-- 聊天设置 -->
     <div class="settings-section">
       <h4 class="section-title">聊天设置</h4>
       
@@ -51,8 +100,39 @@ const updateVoiceSpeed = (value) => {
           <span class="slider"></span>
         </label>
       </div>
+      
+      <div class="setting-item with-options">
+        <div class="setting-label">
+          <span>回复速度</span>
+          <span class="setting-description">调整回复生成速度</span>
+        </div>
+        <div class="option-group">
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.replySpeed === 'fast' }"
+            @click="updateReplySpeed('fast')"
+          >
+            快速
+          </button>
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.replySpeed === 'normal' }"
+            @click="updateReplySpeed('normal')"
+          >
+            正常
+          </button>
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.replySpeed === 'detailed' }"
+            @click="updateReplySpeed('detailed')"
+          >
+            详细
+          </button>
+        </div>
+      </div>
     </div>
     
+    <!-- 语音设置 -->
     <div class="settings-section">
       <h4 class="section-title">语音设置</h4>
       
@@ -102,29 +182,234 @@ const updateVoiceSpeed = (value) => {
         >
       </div>
     </div>
+    
+    <!-- 界面设置 -->
+    <div class="settings-section">
+      <h4 class="section-title">界面设置</h4>
+      
+      <div class="setting-item with-options">
+        <div class="setting-label">
+          <span>主题</span>
+          <span class="setting-description">选择界面主题</span>
+        </div>
+        <div class="option-group">
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.theme === 'light' }"
+            @click="updateTheme('light')"
+          >
+            浅色
+          </button>
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.theme === 'dark' }"
+            @click="updateTheme('dark')"
+          >
+            深色
+          </button>
+        </div>
+      </div>
+      
+      <div class="setting-item with-options">
+        <div class="setting-label">
+          <span>字体大小</span>
+          <span class="setting-description">调整聊天字体大小</span>
+        </div>
+        <div class="option-group">
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.fontSize === 'small' }"
+            @click="updateFontSize('small')"
+          >
+            小
+          </button>
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.fontSize === 'medium' }"
+            @click="updateFontSize('medium')"
+          >
+            中
+          </button>
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.fontSize === 'large' }"
+            @click="updateFontSize('large')"
+          >
+            大
+          </button>
+        </div>
+      </div>
+      
+      <div class="setting-item with-options">
+        <div class="setting-label">
+          <span>聊天气泡样式</span>
+          <span class="setting-description">选择聊天气泡风格</span>
+        </div>
+        <div class="option-group">
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.chatBubbleStyle === 'default' }"
+            @click="updateChatBubbleStyle('default')"
+          >
+            默认
+          </button>
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.chatBubbleStyle === 'rounded' }"
+            @click="updateChatBubbleStyle('rounded')"
+          >
+            圆角
+          </button>
+          <button 
+            class="option-btn" 
+            :class="{ active: localSettings.chatBubbleStyle === 'flat' }"
+            @click="updateChatBubbleStyle('flat')"
+          >
+            扁平
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 通知设置 -->
+    <div class="settings-section">
+      <h4 class="section-title">通知设置</h4>
+      
+      <div class="setting-item">
+        <div class="setting-label">
+          <span>启用通知</span>
+          <span class="setting-description">接收新消息通知</span>
+        </div>
+        <label class="toggle-switch">
+          <input
+            type="checkbox"
+            v-model="localSettings.enableNotifications"
+            @change="toggleSetting('enableNotifications')"
+          >
+          <span class="slider"></span>
+        </label>
+      </div>
+      
+      <div class="setting-item">
+        <div class="setting-label">
+          <span>启用音效</span>
+          <span class="setting-description">消息发送和接收时的音效</span>
+        </div>
+        <label class="toggle-switch">
+          <input
+            type="checkbox"
+            v-model="localSettings.enableSoundEffects"
+            @change="toggleSetting('enableSoundEffects')"
+          >
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    
+    <!-- 功能设置 -->
+    <div class="settings-section">
+      <h4 class="section-title">功能设置</h4>
+      
+      <div class="setting-item">
+        <div class="setting-label">
+          <span>自动保存历史</span>
+          <span class="setting-description">自动保存聊天历史记录</span>
+        </div>
+        <label class="toggle-switch">
+          <input
+            type="checkbox"
+            v-model="localSettings.autoSaveHistory"
+            @change="toggleSetting('autoSaveHistory')"
+          >
+          <span class="slider"></span>
+        </label>
+      </div>
+      
+      <div class="setting-item">
+        <div class="setting-label">
+          <span>显示回复来源</span>
+          <span class="setting-description">显示回复信息的来源</span>
+        </div>
+        <label class="toggle-switch">
+          <input
+            type="checkbox"
+            v-model="localSettings.showReplySource"
+            @change="toggleSetting('showReplySource')"
+          >
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    
+    <!-- 系统设置 -->
+    <div class="settings-section">
+      <h4 class="section-title">系统设置</h4>
+      
+      <button class="action-btn danger" @click="clearChatHistory">
+        清除聊天历史
+      </button>
+    </div>
   </div>
 </template>
 
 <style scoped>
 .settings-panel {
   background-color: #fff;
-  border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  max-width: 400px;
+  border-radius: 8px 0 0 8px;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+  height: 100%;
+  overflow-y: auto;
   width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 设置面板头部 */
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #f8f9fa;
 }
 
 .settings-title {
-  margin: 0 0 20px 0;
+  margin: 0;
   font-size: 20px;
   color: #333;
-  border-bottom: 1px solid #e0e0e0;
-  padding-bottom: 12px;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background-color: #e9ecef;
+  color: #333;
+}
+
+/* 设置内容 */
+.settings-panel > *:not(.settings-header) {
+  padding: 0 24px 24px;
 }
 
 .settings-section {
-  margin-bottom: 24px;
+  margin-top: 24px;
 }
 
 .section-title {
@@ -132,6 +417,8 @@ const updateVoiceSpeed = (value) => {
   font-size: 16px;
   color: #555;
   font-weight: 600;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
 }
 
 .setting-item {
@@ -145,6 +432,12 @@ const updateVoiceSpeed = (value) => {
 .setting-item.with-slider {
   flex-direction: column;
   align-items: stretch;
+}
+
+.setting-item.with-options {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
 }
 
 .setting-label {
@@ -169,6 +462,59 @@ const updateVoiceSpeed = (value) => {
   font-size: 12px;
   color: #007bff;
   font-weight: 600;
+}
+
+/* 选项组 */
+.option-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.option-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.option-btn:hover {
+  border-color: #007bff;
+  background-color: #f8f9ff;
+}
+
+.option-btn.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* 操作按钮 */
+.action-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+}
+
+.action-btn.danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.action-btn.danger:hover {
+  background-color: #c82333;
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
 }
 
 /* Toggle Switch */
@@ -240,6 +586,13 @@ input:checked + .slider:before {
   border-radius: 50%;
   background: #007bff;
   cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.speed-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 6px rgba(0, 123, 255, 0.4);
 }
 
 .speed-slider::-moz-range-thumb {
@@ -249,5 +602,48 @@ input:checked + .slider:before {
   background: #007bff;
   cursor: pointer;
   border: none;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+}
+
+/* 滚动条样式 */
+.settings-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.settings-panel::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.settings-panel::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.settings-panel::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 响应式设计 */
+@media (max-width: 767px) {
+  .settings-panel {
+    max-width: 100%;
+    border-radius: 0;
+  }
+  
+  .settings-header {
+    padding: 16px 20px;
+  }
+  
+  .settings-panel > *:not(.settings-header) {
+    padding: 0 20px 20px;
+  }
+  
+  .settings-section {
+    margin-top: 20px;
+  }
+  
+  .setting-item {
+    margin-bottom: 14px;
+  }
 }
 </style>

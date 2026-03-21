@@ -10,7 +10,7 @@ class Settings:
     RELOAD = True  # 开发模式下启用热重载
     
     # 模型配置
-    LLM_MODEL_NAME = "THUDM/chatglm2-6b-int4"  # 基础模型名称
+    LLM_MODEL_NAME = "ZhipuAI/chatglm2-6b-int4"  # 更改为 ModelScope 的缓存模型名称
     LLM_USE_QUANTIZATION = True  # 是否使用量化模型
     LLM_QUANTIZATION_BITS = 4  # 量化位数（4或8）
     LLM_DEVICE = "cpu"  # 模型运行设备（cpu或cuda）

@@ -5,6 +5,8 @@ const emit = defineEmits(['send-message'])
 
 const messageText = ref('')
 const isRecording = ref(false)
+const recognition = ref(null)
+const isSpeechSupported = ref('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)
 
 const sendMessage = () => {
   if (messageText.value.trim()) {
@@ -13,9 +15,61 @@ const sendMessage = () => {
   }
 }
 
+const initRecognition = () => {
+  if (!isSpeechSupported.value) {
+    alert('您的浏览器不支持语音识别功能，请使用Chrome或Edge浏览器。')
+    return null
+  }
+  
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
+  const recognitionInstance = new SpeechRecognition()
+  
+  // 配置语音识别
+  recognitionInstance.continuous = false
+  recognitionInstance.interimResults = true
+  recognitionInstance.lang = 'zh-CN'
+  
+  // 处理语音识别结果
+  recognitionInstance.onresult = (event) => {
+    let transcript = ''
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript
+    }
+    messageText.value = transcript
+  }
+  
+  // 处理语音识别结束
+  recognitionInstance.onend = () => {
+    isRecording.value = false
+  }
+  
+  // 处理语音识别错误
+  recognitionInstance.onerror = (event) => {
+    console.error('语音识别错误:', event.error)
+    isRecording.value = false
+    alert('语音识别出错，请重试。')
+  }
+  
+  return recognitionInstance
+}
+
 const toggleRecording = () => {
-  isRecording.value = !isRecording.value
-  // 这里可以添加语音识别逻辑
+  if (!isRecording.value) {
+    // 开始录音
+    if (!recognition.value) {
+      recognition.value = initRecognition()
+      if (!recognition.value) return
+    }
+    
+    isRecording.value = true
+    recognition.value.start()
+  } else {
+    // 停止录音
+    if (recognition.value) {
+      recognition.value.stop()
+    }
+    isRecording.value = false
+  }
 }
 
 const handleKeyPress = (event) => {
@@ -89,6 +143,7 @@ const handleKeyPress = (event) => {
   background-color: #f8f9fa;
   transition: all 0.3s ease;
   font-family: inherit;
+  color: #333;
 }
 
 .message-input:focus {

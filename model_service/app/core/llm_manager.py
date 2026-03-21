@@ -2,7 +2,7 @@
 
 import os
 import torch
-from transformers import AutoModel, AutoTokenizer, TrainingArguments
+from transformers import AutoModel, AutoTokenizer, AutoConfig, TrainingArguments
 from peft import LoraConfig, get_peft_model, PeftModel
 from datasets import load_dataset
 
@@ -36,15 +36,26 @@ class LLMManager:
             
             print(f"正在加载LLM模型: {model_name}")
             
+            # 使用 ModelScope 框架下载和加载本地模型权重
+            from modelscope import snapshot_download
+            model_dir = snapshot_download(model_name)
+
             # 加载分词器
             self.tokenizer = AutoTokenizer.from_pretrained(
-                model_name,
-                trust_remote_code=True
+                model_dir,
+                trust_remote_code=True,
+                local_files_only=True
             )
+            
+            # 修补 transformers 的兼容性问题
+            from transformers import PreTrainedModel
+            if not hasattr(PreTrainedModel, 'all_tied_weights_keys'):
+                PreTrainedModel.all_tied_weights_keys = property(lambda self: {})
             
             # 加载模型
             model_kwargs = {
                 "trust_remote_code": True,
+                "local_files_only": True,
                 "low_cpu_mem_usage": True,
                 "offload_folder": "model_offload",
                 "offload_state_dict": True,
@@ -55,17 +66,25 @@ class LLMManager:
             if settings.LLM_USE_QUANTIZATION:
                 model_kwargs["dtype"] = torch.float16
                 
+            # 加载并修补配置
+            config = AutoConfig.from_pretrained(model_dir, trust_remote_code=True, local_files_only=True)
+            if not hasattr(config, 'max_length'):
+                config.max_length = settings.LLM_MAX_TOKENS
+                
             self.model = AutoModel.from_pretrained(
-                model_name,
+                model_dir,
+                config=config,
                 **model_kwargs
             )
             
             # 设置模型为评估模式
             self.model = self.model.eval()
             
-            # 修复 ChatGLMConfig 缺少 num_hidden_layers 的问题（兼容新版本 transformers）
+            # 修复 ChatGLMConfig 缺少属性的问题
             if not hasattr(self.model.config, 'num_hidden_layers') and hasattr(self.model.config, 'num_layers'):
                 self.model.config.num_hidden_layers = self.model.config.num_layers
+            if not hasattr(self.model.config, 'max_length'):
+                self.model.config.max_length = settings.LLM_MAX_TOKENS
             
             self.is_model_loaded = True
             print(f"LLM模型加载成功: {model_name}")

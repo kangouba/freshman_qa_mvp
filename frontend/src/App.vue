@@ -8,17 +8,34 @@ import SettingsPanel from './components/SettingsPanel.vue'
 const chatHistory = ref([
   {
     role: 'assistant',
-    content: '你好！我是新生问答助手，有什么可以帮助你的吗？',
+    content: '你好！我是河北金融学院新生入学智能咨询助手，有什么可以帮助你的吗？',
     timestamp: new Date().toISOString()
   }
 ])
 
 // 设置选项
 const settings = ref({
+  // 聊天设置
   useKnowledgeBase: true,
+  
+  // 语音设置
   enableVoiceRecognition: false,
   enableVoiceSynthesis: false,
-  voiceSpeed: 1.0
+  voiceSpeed: 1.0,
+  
+  // 界面设置
+  theme: 'light',
+  fontSize: 'medium',
+  chatBubbleStyle: 'default',
+  
+  // 通知设置
+  enableNotifications: true,
+  enableSoundEffects: true,
+  
+  // 功能设置
+  autoSaveHistory: true,
+  showReplySource: true,
+  replySpeed: 'normal'
 })
 
 // 加载状态
@@ -107,6 +124,17 @@ const toggleSettings = () => {
   showSettings.value = !showSettings.value
 }
 
+// 清除聊天历史
+const clearChatHistory = () => {
+  chatHistory.value = [
+    {
+      role: 'assistant',
+      content: '你好！我是河北金融学院新生入学智能咨询助手，有什么可以帮助你的吗？',
+      timestamp: new Date().toISOString()
+    }
+  ]
+}
+
 // 组件挂载后滚动到底部
 onMounted(() => {
   scrollToBottom()
@@ -118,7 +146,10 @@ onMounted(() => {
     <!-- 顶部导航栏 -->
     <header class="header">
       <div class="header-left">
-        <h1 class="app-title">新生问答助手</h1>
+        <div>
+          <div class="app-title"></div>
+          <h2 class="app-subtitle">新生入学智能咨询系统</h2>
+        </div>
       </div>
       <div class="header-right">
         <button @click="toggleSettings" class="settings-btn" title="设置">
@@ -153,6 +184,8 @@ onMounted(() => {
       <div v-if="showSettings" class="settings-panel-container">
         <SettingsPanel
           v-model:settings="settings"
+          @clear-history="clearChatHistory"
+          @close="toggleSettings"
         />
       </div>
     </main>
@@ -204,19 +237,41 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 20px 28px;
-  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
   color: white;
-  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background-color: white;
+  padding: 4px;
 }
 
 .app-title {
-  font-size: 28px;
-  font-weight: 700;
-  background: linear-gradient(45deg, #ffffff, #e3f2fd);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -0.5px;
+  background-image: url(./assets/logo2.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  padding-left: 70px;
+  height: 36px;
+  line-height: 36px;
+}
+
+.app-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 4px 0 0 0;
+  color: #e3f2fd;
+  opacity: 0.9;
 }
 
 .settings-btn {
@@ -394,8 +449,17 @@ body {
     padding: 18px 24px;
   }
   
+  .app-logo {
+    width: 50px;
+    height: 50px;
+  }
+  
   .app-title {
-    font-size: 26px;
+    font-size: 20px;
+  }
+  
+  .app-subtitle {
+    font-size: 14px;
   }
   
   .chat-container {
@@ -415,8 +479,17 @@ body {
     padding: 16px 20px;
   }
   
+  .app-logo {
+    width: 45px;
+    height: 45px;
+  }
+  
   .app-title {
-    font-size: 24px;
+    font-size: 18px;
+  }
+  
+  .app-subtitle {
+    font-size: 12px;
   }
   
   .chat-container {
@@ -440,8 +513,21 @@ body {
     padding: 14px 16px;
   }
   
+  .header-left {
+    gap: 10px;
+  }
+  
+  .app-logo {
+    width: 40px;
+    height: 40px;
+  }
+  
   .app-title {
-    font-size: 20px;
+    font-size: 16px;
+  }
+  
+  .app-subtitle {
+    font-size: 10px;
   }
   
   .settings-btn {
