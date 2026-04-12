@@ -1,6 +1,13 @@
 <script setup>
 import { ref } from 'vue'
 
+const props = defineProps({
+  enableVoiceRecognition: {
+    type: Boolean,
+    default: false
+  }
+})
+
 const emit = defineEmits(['send-message'])
 
 const messageText = ref('')
@@ -89,8 +96,10 @@ const handleKeyPress = (event) => {
         placeholder="输入消息..."
         rows="1"
         class="message-input"
+        :style="{ paddingRight: enableVoiceRecognition ? '56px' : '20px' }"
       ></textarea>
       <button
+        v-if="enableVoiceRecognition"
         @click="toggleRecording"
         class="voice-btn"
         :class="{ recording: isRecording }"
@@ -116,9 +125,10 @@ const handleKeyPress = (event) => {
   gap: 12px;
   align-items: flex-end;
   padding: 20px;
-  background-color: #fff;
-  border-top: 1px solid #e8eaed;
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  background-color: var(--bg-primary, #fff);
+  border-top: 1px solid var(--border-color, #e8eaed);
+  box-shadow: 0 -2px 10px var(--shadow-color, rgba(0, 0, 0, 0.05));
+  transition: background-color 0.3s, border-color 0.3s;
 }
 
 .input-wrapper {
@@ -132,7 +142,7 @@ const handleKeyPress = (event) => {
 .message-input {
   flex: 1;
   padding: 14px 56px 14px 20px;
-  border: 2px solid #e8eaed;
+  border: 2px solid var(--border-color, #e8eaed);
   border-radius: 28px;
   resize: none;
   font-size: 16px;
@@ -140,22 +150,22 @@ const handleKeyPress = (event) => {
   min-height: 48px;
   max-height: 140px;
   overflow-y: auto;
-  background-color: #f8f9fa;
+  background-color: var(--bg-input, #f8f9fa);
   transition: all 0.3s ease;
   font-family: inherit;
-  color: #333;
+  color: var(--text-primary, #333);
 }
 
 .message-input:focus {
   outline: none;
   border-color: #2196f3;
-  background-color: #fff;
+  background-color: var(--bg-primary, #fff);
   box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
   transform: translateY(-1px);
 }
 
 .message-input::placeholder {
-  color: #9aa0a6;
+  color: var(--text-muted, #9aa0a6);
   font-style: italic;
 }
 

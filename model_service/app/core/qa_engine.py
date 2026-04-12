@@ -117,9 +117,9 @@ class QAEngine:
                         "history": chat_history
                     }
 
-                # 判定相似度阈值（若最高分太低也视为无匹配）
+                # 判定相似度阈值（n-gram 向量化器对无关问题也会给出 0.3-0.4 的分数）
                 top_score = max(item.get("score", 0.0) for item in knowledge_sources)
-                if top_score < 0.2:
+                if top_score < 0.3:
                     # 若配置允许使用 LLM，交由 LLM 回答并标注为回退
                     if self.use_llm:
                         try:
@@ -149,6 +149,14 @@ class QAEngine:
                         "context": [],
                         "history": chat_history
                     }
+            
+            # 只将相似度达标的上下文传给 LLM，避免无关信息干扰
+            relevant_context = [item["text"] for item in knowledge_sources if item.get("score", 0) >= 0.3]
+            context = relevant_context if relevant_context else context
+            
+            # 根据最高匹配分数决定是否需要 LLM 判断相关性
+            # 0.38 以上即视为高置信度，直接基于上下文回答（n-gram 向量化器分数普遍偏低）
+            self._high_confidence = (top_score >= 0.38)
             
             # 生成回答
             answer = self._generate_answer(query, context, chat_history)
@@ -222,9 +230,32 @@ class QAEngine:
         # 构建上下文信息
         if context:
             context_text = "\n".join([f"[相关信息 {i+1}]: {text}" for i, text in enumerate(context)])
-            prompt_template = f"你是一名校园问答助手，请基于以下相关信息回答用户的问题。\n\n相关信息:\n{context_text}\n\n用户问题: {query}\n\n回答:"
+            high_confidence = getattr(self, '_high_confidence', False)
+            
+            if high_confidence:
+                # 高置信度：知识库高度匹配，直接让 LLM 基于上下文回答，不给拒绝选项
+                prompt_template = (
+                    "你是一名高校新生入学咨询助手。请根据以下相关信息，简洁准确地回答用户问题。\n\n"
+                    f"相关信息:\n{context_text}\n\n"
+                    f"用户问题: {query}\n\n回答:"
+                )
+            else:
+                # 低置信度：知识库匹配度不高，允许 LLM 判断是否相关
+                prompt_template = (
+                    "你是一名高校新生入学咨询助手，负责回答新生入学相关问题。\n"
+                    "请仔细阅读下方【相关信息】，然后回答用户问题。\n\n"
+                    f"相关信息:\n{context_text}\n\n"
+                    f"用户问题: {query}\n\n"
+                    "请根据上述相关信息简洁准确地回答。如果相关信息中完全没有涉及用户问题的内容，"
+                    "则回答：抱歉，这个问题超出了我的知识范围，建议您咨询学校相关部门。\n\n回答:"
+                )
         else:
-            prompt_template = f"你是一名校园问答助手，请回答用户的问题。\n\n用户问题: {query}\n\n回答:"
+            prompt_template = (
+                "你是一名高校新生入学咨询助手。\n"
+                "当前知识库中没有找到与问题相关的信息。\n"
+                '请直接回答：抱歉，这个问题超出了我的知识范围，建议您咨询学校相关部门。\n\n'
+                f"用户问题: {query}\n\n回答:"
+            )
         
         return prompt_template
     
@@ -327,38 +358,8 @@ class QAEngine:
         if answer.strip() in ["暂未查询到相关信息", "我无法回答这个问题", "请提供更多信息"]:
             return "暂未查询到相关信息"
         
-        # 检查回答是否包含上下文信息
-        context_text = " ".join(context)
-        
-        # 计算回答与上下文和查询的语义相似度
-        context_similarity = self._calculate_semantic_similarity(answer, context_text)
-        query_similarity = self._calculate_semantic_similarity(answer, query)
-        
-        # 如果回答与上下文或查询的相似度太低，优化回答
-        if context and (context_similarity < 0.1): # 放宽阈值，避免误杀动态生成的好文本
-            # 从上下文中提取关键信息构建回答
-            key_points = []
-            for item in context:
-                # 提取句子级别的关键信息
-                sentences = [s.strip() for s in item.split("。") if s.strip()]
-                key_points.extend(sentences[:2])  # 每个上下文取前2个句子
-            
-            # 构建优化后的回答
-            if key_points:
-                # 合并重复的关键点
-                unique_key_points = []
-                for point in key_points:
-                    if not any(self._calculate_semantic_similarity(point, existing) > 0.8 for existing in unique_key_points):
-                        unique_key_points.append(point)
-                
-                # 构建回答
-                optimized_answer = " ".join(unique_key_points[:3])  # 最多取3个关键点
-                return optimized_answer if optimized_answer else "暂未查询到相关信息"
-            else:
-                return "暂未查询到相关信息"
-        else:
-            # 回答质量较好，直接返回
-            return answer
+        # 直接返回 LLM 生成的回答，不再用拼接文本覆盖
+        return answer
     
     def get_model_info(self) -> Dict:
         """获取模型信息

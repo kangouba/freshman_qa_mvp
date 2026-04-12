@@ -1,0 +1,10 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Symbol cudaLaunchKernel not found in C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common\cudart64_65.dll
+H:\tools\pyhon313\Lib\site-packages\cpm_kernels\kernels\base.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+'gcc' is not recognized as an internal or external command,
+operable program or batch file.
+Compile parallel cpu kernel gcc -O3 -fPIC -pthread -fopenmp -std=c99 C:\Users\kbb\.cache\huggingface\modules\transformers_modules\chatglm2_hyphen_6b_hyphen_int4\quantization_kernels_parallel.c -shared -o C:\Users\kbb\.cache\huggingface\modules\transformers_modules\chatglm2_hyphen_6b_hyphen_int4\quantization_kernels_parallel.so failed.
+'gcc' is not recognized as an internal or external command,
+operable program or batch file.
+Compile cpu kernel gcc -O3 -fPIC -std=c99 C:\Users\kbb\.cache\huggingface\modules\transformers_modules\chatglm2_hyphen_6b_hyphen_int4\quantization_kernels.c -shared -o C:\Users\kbb\.cache\huggingface\modules\transformers_modules\chatglm2_hyphen_6b_hyphen_int4\quantization_kernels.so failed.

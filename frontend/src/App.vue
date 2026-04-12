@@ -1,48 +1,79 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import ChatMessage from './components/ChatMessage.vue'
 import ChatInput from './components/ChatInput.vue'
 import SettingsPanel from './components/SettingsPanel.vue'
 
-// 聊天历史记录
-const chatHistory = ref([
-  {
-    role: 'assistant',
-    content: '你好！我是河北金融学院新生入学智能咨询助手，有什么可以帮助你的吗？',
-    timestamp: new Date().toISOString()
+const STORAGE_KEY_HISTORY = 'freshman_qa_chat_history'
+const STORAGE_KEY_SETTINGS = 'freshman_qa_settings'
+
+const defaultWelcome = {
+  role: 'assistant',
+  content: '你好！我是河北金融学院新生入学智能咨询助手，有什么可以帮助你的吗？',
+  timestamp: new Date().toISOString()
+}
+
+// 从 localStorage 加载历史
+const loadHistory = () => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY_HISTORY)
+    if (saved) {
+      const parsed = JSON.parse(saved)
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed
+    }
+  } catch (e) { /* 忽略解析错误 */ }
+  return [{ ...defaultWelcome, timestamp: new Date().toISOString() }]
+}
+
+// 从 localStorage 加载设置
+const loadSettings = () => {
+  const defaults = {
+    useKnowledgeBase: true,
+    enableVoiceRecognition: false,
+    enableVoiceSynthesis: false,
+    voiceSpeed: 1.0,
+    theme: 'light',
+    fontSize: 'medium',
+    chatBubbleStyle: 'default',
+    enableNotifications: true,
+    enableSoundEffects: true,
+    autoSaveHistory: true,
+    showReplySource: true,
+    replySpeed: 'normal'
   }
-])
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY_SETTINGS)
+    if (saved) return { ...defaults, ...JSON.parse(saved) }
+  } catch (e) { /* 忽略 */ }
+  return defaults
+}
+
+// 聊天历史记录
+const chatHistory = ref(loadHistory())
 
 // 设置选项
-const settings = ref({
-  // 聊天设置
-  useKnowledgeBase: true,
-  
-  // 语音设置
-  enableVoiceRecognition: false,
-  enableVoiceSynthesis: false,
-  voiceSpeed: 1.0,
-  
-  // 界面设置
-  theme: 'light',
-  fontSize: 'medium',
-  chatBubbleStyle: 'default',
-  
-  // 通知设置
-  enableNotifications: true,
-  enableSoundEffects: true,
-  
-  // 功能设置
-  autoSaveHistory: true,
-  showReplySource: true,
-  replySpeed: 'normal'
-})
+const settings = ref(loadSettings())
 
 // 加载状态
 const isLoading = ref(false)
 
 // 设置面板可见性
 const showSettings = ref(false)
+
+// 监听设置变化持久化 + 应用主题/字体/气泡样式
+watch(settings, (newSettings) => {
+  localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(newSettings))
+  document.body.setAttribute('data-theme', newSettings.theme)
+  document.body.setAttribute('data-font-size', newSettings.fontSize)
+  document.body.setAttribute('data-chat-style', newSettings.chatBubbleStyle)
+}, { deep: true })
+
+// 监听历史变化持久化
+watch(chatHistory, (newHistory) => {
+  if (settings.value.autoSaveHistory) {
+    localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(newHistory))
+  }
+}, { deep: true })
 
 // 发送消息
 const sendMessage = async (text) => {
@@ -80,11 +111,13 @@ const sendMessage = async (text) => {
     
     const data = await response.json()
     
-    // 添加助手回复到聊天历史
+    // 添加助手回复到聊天历史（包含来源和置信度）
     const assistantMessage = {
       role: 'assistant',
       content: data.answer,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
+      source: data.source || '',
+      confidence: data.confidence || 0
     }
     chatHistory.value.push(assistantMessage)
     
@@ -111,7 +144,6 @@ const sendMessage = async (text) => {
 const scrollToBottom = () => {
   const chatContainer = document.querySelector('.chat-container')
   if (chatContainer) {
-    // 使用平滑滚动
     chatContainer.scrollTo({
       top: chatContainer.scrollHeight,
       behavior: 'smooth'
@@ -127,16 +159,16 @@ const toggleSettings = () => {
 // 清除聊天历史
 const clearChatHistory = () => {
   chatHistory.value = [
-    {
-      role: 'assistant',
-      content: '你好！我是河北金融学院新生入学智能咨询助手，有什么可以帮助你的吗？',
-      timestamp: new Date().toISOString()
-    }
+    { ...defaultWelcome, timestamp: new Date().toISOString() }
   ]
+  localStorage.removeItem(STORAGE_KEY_HISTORY)
 }
 
-// 组件挂载后滚动到底部
+// 组件挂载后应用已保存的设置
 onMounted(() => {
+  document.body.setAttribute('data-theme', settings.value.theme)
+  document.body.setAttribute('data-font-size', settings.value.fontSize)
+  document.body.setAttribute('data-chat-style', settings.value.chatBubbleStyle)
   scrollToBottom()
 })
 </script>
@@ -166,6 +198,9 @@ onMounted(() => {
           v-for="(message, index) in chatHistory"
           :key="index"
           :message="message"
+          :showSource="settings.showReplySource"
+          :enableVoiceSynthesis="settings.enableVoiceSynthesis"
+          :voiceSpeed="settings.voiceSpeed"
         />
         
         <!-- 加载指示器 -->
@@ -192,7 +227,10 @@ onMounted(() => {
     
     <!-- 输入区域 -->
     <div class="input-container">
-      <ChatInput @send-message="sendMessage" />
+      <ChatInput
+        @send-message="sendMessage"
+        :enableVoiceRecognition="settings.enableVoiceRecognition"
+      />
     </div>
   </div>
 </template>
@@ -217,10 +255,11 @@ body {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background-color: #fff;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+  background-color: var(--bg-primary);
+  box-shadow: 0 0 30px var(--shadow-color);
   border-radius: 0 0 16px 16px;
   overflow: hidden;
+  transition: background-color 0.3s ease;
 }
 
 /* 移动端默认全屏 */
@@ -237,9 +276,10 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 20px 28px;
-  background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+  background: var(--bg-header);
   color: white;
-  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transition: background 0.3s ease;
 }
 
 .header-left {
@@ -305,7 +345,8 @@ body {
   flex: 1;
   padding: 24px;
   overflow-y: auto;
-  background: linear-gradient(180deg, #ffffff 0%, #f8f9ff 100%);
+  background: var(--bg-chat);
+  transition: background 0.3s ease;
 }
 
 /* 自定义滚动条 */
@@ -335,11 +376,12 @@ body {
   gap: 16px;
   padding: 20px;
   margin-bottom: 20px;
-  color: #666;
-  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary, #666);
+  background: var(--bg-primary, rgba(255, 255, 255, 0.8));
   border-radius: 16px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 12px var(--shadow-color, rgba(0, 0, 0, 0.05));
   backdrop-filter: blur(10px);
+  transition: background 0.3s, color 0.3s;
 }
 
 .loading-dots {
@@ -377,9 +419,10 @@ body {
 
 /* 输入容器 */
 .input-container {
-  border-top: 1px solid #e8eaed;
-  background-color: #fff;
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.05);
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  box-shadow: 0 -2px 12px var(--shadow-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 /* 设置面板 */
@@ -389,7 +432,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--overlay-bg);
   z-index: 10;
   backdrop-filter: blur(4px);
 }
@@ -401,10 +444,11 @@ body {
   bottom: 0;
   width: 380px;
   max-width: 100%;
-  background: linear-gradient(180deg, #ffffff 0%, #f8f9ff 100%);
+  background: var(--bg-primary);
   z-index: 20;
   overflow-y: auto;
-  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+  box-shadow: -4px 0 20px var(--shadow-color);
+  transition: background 0.3s ease;
 }
 
 /* 响应式设计 */

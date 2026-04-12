@@ -73,6 +73,74 @@ const updateChatBubbleStyle = (style) => {
 const updateReplySpeed = (speed) => {
   localSettings.value.replySpeed = speed
 }
+
+// === 知识库文件上传 ===
+const fileInput = ref(null)
+const uploadStatus = ref('')  // '', 'uploading', 'success', 'error'
+const uploadMessage = ref('')
+
+const triggerFileSelect = () => {
+  fileInput.value?.click()
+}
+
+const handleFileUpload = async (event) => {
+  const file = event.target.files?.[0]
+  if (!file) return
+
+  // 校验文件类型
+  if (!file.name.toLowerCase().endsWith('.txt')) {
+    uploadStatus.value = 'error'
+    uploadMessage.value = '仅支持 .txt 格式文件'
+    resetFileInput()
+    return
+  }
+
+  // 校验文件大小（限制 2MB）
+  if (file.size > 2 * 1024 * 1024) {
+    uploadStatus.value = 'error'
+    uploadMessage.value = '文件大小不能超过 2MB'
+    resetFileInput()
+    return
+  }
+
+  uploadStatus.value = 'uploading'
+  uploadMessage.value = '正在导入...'
+
+  try {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const response = await fetch('/api/knowledge/import', {
+      method: 'POST',
+      body: formData
+    })
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}))
+      throw new Error(err.detail || '导入失败')
+    }
+
+    const data = await response.json()
+    uploadStatus.value = 'success'
+    uploadMessage.value = data.message || '导入成功'
+  } catch (error) {
+    uploadStatus.value = 'error'
+    uploadMessage.value = error.message || '导入失败，请稍后重试'
+  } finally {
+    resetFileInput()
+    // 5秒后自动清除提示
+    setTimeout(() => {
+      uploadStatus.value = ''
+      uploadMessage.value = ''
+    }, 5000)
+  }
+}
+
+const resetFileInput = () => {
+  if (fileInput.value) {
+    fileInput.value.value = ''
+  }
+}
 </script>
 
 <template>
@@ -341,6 +409,38 @@ const updateReplySpeed = (speed) => {
       </div>
     </div>
     
+    <!-- 知识库管理 -->
+    <div class="settings-section">
+      <h4 class="section-title">知识库管理</h4>
+
+      <div class="setting-item with-options">
+        <div class="setting-label">
+          <span>导入知识库</span>
+          <span class="setting-description">上传 .txt 文件扩充知识库（条目间用空行分隔）</span>
+        </div>
+        <div class="upload-area">
+          <input
+            ref="fileInput"
+            type="file"
+            accept=".txt"
+            class="file-input-hidden"
+            @change="handleFileUpload"
+          />
+          <button
+            class="action-btn upload"
+            :disabled="uploadStatus === 'uploading'"
+            @click="triggerFileSelect"
+          >
+            <span v-if="uploadStatus === 'uploading'">导入中...</span>
+            <span v-else>📄 选择 TXT 文件上传</span>
+          </button>
+          <div v-if="uploadMessage" class="upload-feedback" :class="uploadStatus">
+            {{ uploadMessage }}
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 系统设置 -->
     <div class="settings-section">
       <h4 class="section-title">系统设置</h4>
@@ -354,15 +454,16 @@ const updateReplySpeed = (speed) => {
 
 <style scoped>
 .settings-panel {
-  background-color: #fff;
+  background-color: var(--settings-bg, #fff);
   border-radius: 8px 0 0 8px;
-  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+  box-shadow: -4px 0 20px var(--shadow-color, rgba(0, 0, 0, 0.1));
   height: 100%;
   overflow-y: auto;
   width: 100%;
   max-width: 400px;
   display: flex;
   flex-direction: column;
+  transition: background-color 0.3s;
 }
 
 /* 设置面板头部 */
@@ -371,14 +472,15 @@ const updateReplySpeed = (speed) => {
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  border-bottom: 1px solid #e0e0e0;
-  background-color: #f8f9fa;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  background-color: var(--settings-header-bg, #f8f9fa);
+  transition: background-color 0.3s, border-color 0.3s;
 }
 
 .settings-title {
   margin: 0;
   font-size: 20px;
-  color: #333;
+  color: var(--text-primary, #333);
   font-weight: 600;
 }
 
@@ -386,7 +488,7 @@ const updateReplySpeed = (speed) => {
   background: none;
   border: none;
   font-size: 24px;
-  color: #666;
+  color: var(--text-secondary, #666);
   cursor: pointer;
   padding: 0;
   width: 30px;
@@ -399,8 +501,8 @@ const updateReplySpeed = (speed) => {
 }
 
 .close-btn:hover {
-  background-color: #e9ecef;
-  color: #333;
+  background-color: var(--bg-secondary, #e9ecef);
+  color: var(--text-primary, #333);
 }
 
 /* 设置内容 */
@@ -415,10 +517,11 @@ const updateReplySpeed = (speed) => {
 .section-title {
   margin: 0 0 16px 0;
   font-size: 16px;
-  color: #555;
+  color: var(--text-secondary, #555);
   font-weight: 600;
   padding-bottom: 8px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--border-light, #f0f0f0);
+  transition: color 0.3s, border-color 0.3s;
 }
 
 .setting-item {
@@ -449,13 +552,13 @@ const updateReplySpeed = (speed) => {
 
 .setting-label span:first-child {
   font-size: 14px;
-  color: #333;
+  color: var(--text-primary, #333);
   font-weight: 500;
 }
 
 .setting-description {
   font-size: 12px;
-  color: #666;
+  color: var(--text-secondary, #666);
 }
 
 .setting-value {
@@ -474,10 +577,10 @@ const updateReplySpeed = (speed) => {
 .option-btn {
   flex: 1;
   padding: 8px 12px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-color, #ddd);
   border-radius: 6px;
-  background-color: #fff;
-  color: #333;
+  background-color: var(--bg-primary, #fff);
+  color: var(--text-primary, #333);
   font-size: 13px;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -593,6 +696,57 @@ input:checked + .slider:before {
 .speed-slider::-webkit-slider-thumb:hover {
   transform: scale(1.1);
   box-shadow: 0 3px 6px rgba(0, 123, 255, 0.4);
+}
+
+/* 文件上传区域 */
+.upload-area {
+  margin-top: 8px;
+}
+
+.file-input-hidden {
+  display: none;
+}
+
+.action-btn.upload {
+  background-color: #007bff;
+  color: white;
+}
+
+.action-btn.upload:hover:not(:disabled) {
+  background-color: #0056b3;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.action-btn.upload:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.upload-feedback {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.upload-feedback.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.upload-feedback.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.upload-feedback.uploading {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
 }
 
 .speed-slider::-moz-range-thumb {

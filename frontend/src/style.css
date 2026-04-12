@@ -2,26 +2,46 @@
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: #213547;
+  background-color: #ffffff;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* 主题色变量 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-chat: linear-gradient(180deg, #ffffff 0%, #f8f9ff 100%);
+  --bg-header: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+  --bg-input: #f8f9fa;
+  --bg-body: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --text-primary: #333;
+  --text-secondary: #666;
+  --text-muted: #888;
+  --border-color: #e8eaed;
+  --border-light: #e9ecef;
+  --bubble-assistant-bg: linear-gradient(135deg, #ffffff, #f8f9fa);
+  --bubble-assistant-color: #333;
+  --bubble-assistant-border: 1px solid #e9ecef;
+  --settings-bg: #fff;
+  --settings-header-bg: #f8f9fa;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --overlay-bg: rgba(0, 0, 0, 0.5);
 }
+
 * {
   box-sizing: border-box;
 }
+
 a {
   font-weight: 500;
   color: #646cff;
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: #747bff;
 }
 
 body {
@@ -30,6 +50,9 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--bg-body);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 h1 {
@@ -44,7 +67,7 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: var(--bg-secondary);
   cursor: pointer;
   transition: border-color 0.25s;
 }
@@ -66,15 +89,35 @@ button:focus-visible {
   text-align: center;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* ====== 深色主题 ====== */
+body[data-theme="dark"] {
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #2a2a3c;
+  --bg-chat: linear-gradient(180deg, #1e1e2e 0%, #252538 100%);
+  --bg-header: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --bg-input: #2a2a3c;
+  --bg-body: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0b0;
+  --text-muted: #888899;
+  --border-color: #3a3a4c;
+  --border-light: #3a3a4c;
+  --bubble-assistant-bg: linear-gradient(135deg, #2a2a3c, #32324a);
+  --bubble-assistant-color: #e0e0e0;
+  --bubble-assistant-border: 1px solid #3a3a4c;
+  --settings-bg: #1e1e2e;
+  --settings-header-bg: #252538;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --overlay-bg: rgba(0, 0, 0, 0.7);
+}
+
+/* ====== 字体大小 ====== */
+body[data-font-size="small"] {
+  font-size: 13px;
+}
+body[data-font-size="medium"] {
+  font-size: 16px;
+}
+body[data-font-size="large"] {
+  font-size: 19px;
 }

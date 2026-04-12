@@ -14,6 +14,18 @@ router = APIRouter(prefix="/knowledge", tags=["知识库管理"])
 vector_retrieval = VectorRetrieval()
 
 
+def _sync_qa_engine_index():
+    """同步更新 QA 引擎中的向量检索实例，使新导入的知识立即生效"""
+    try:
+        from model_service.app.api.chat_api import qa_engine
+        if qa_engine is not None and qa_engine.vector_retrieval is not None:
+            qa_engine.vector_retrieval._load_index()
+            qa_engine.vector_retrieval._load_texts()
+            print("已同步更新 QA 引擎的向量索引")
+    except Exception as e:
+        print(f"同步 QA 引擎索引失败（不影响导入）: {e}")
+
+
 class CorpusItem(BaseModel):
     """语料项模型"""
     id: Optional[str] = None
@@ -72,6 +84,7 @@ async def add_corpus(item: CorpusItem):
     try:
         vector_retrieval.add_text(item.text)
         vector_retrieval.save_index()
+        _sync_qa_engine_index()
         return {"message": "语料添加成功"}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"添加语料失败: {str(e)}")
@@ -91,6 +104,7 @@ async def add_corpus_batch(request: CorpusBatchRequest):
         texts = [item.text for item in request.items]
         vector_retrieval.add_texts(texts)
         vector_retrieval.save_index()
+        _sync_qa_engine_index()
         return {"message": f"成功添加 {len(texts)} 条语料"}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"批量添加语料失败: {str(e)}")
@@ -179,24 +193,52 @@ async def import_corpus(file: UploadFile = File(...)):
     """导入语料文件
     
     参数:
-        file: 语料文件（支持txt、jsonl等格式）
+        file: 语料文件（仅支持 .txt 格式，条目之间用空行分隔）
     
     返回:
         操作结果
     """
+    # 仅允许 txt 文件
+    if file.filename and not file.filename.lower().endswith(".txt"):
+        raise HTTPException(status_code=400, detail="仅支持 .txt 格式文件")
+
     try:
         # 读取文件内容
         content = await file.read()
-        text = content.decode("utf-8")
-        
-        # 按行分割文本
-        texts = [line.strip() for line in text.split("\n") if line.strip()]
-        
+        text = content.decode("utf-8").strip()
+
+        if not text:
+            raise HTTPException(status_code=400, detail="文件内容为空")
+
+        # 按空行分割知识条目（与 knowledge.txt 格式一致）
+        texts = [item.strip() for item in text.split("\n\n") if item.strip()]
+
+        if not texts:
+            raise HTTPException(status_code=400, detail="未解析到有效的知识条目")
+
+        # 持久化到 knowledge.txt
+        knowledge_file = settings.KNOWLEDGE_BASE_PATH
+        try:
+            if os.path.exists(knowledge_file) and os.path.getsize(knowledge_file) > 0:
+                with open(knowledge_file, "a", encoding="utf-8") as f:
+                    for entry in texts:
+                        f.write("\n\n" + entry)
+            else:
+                with open(knowledge_file, "w", encoding="utf-8") as f:
+                    f.write("\n\n".join(texts))
+        except Exception as write_err:
+            print(f"写入 knowledge.txt 失败（向量索引仍会更新）: {write_err}")
+
         # 添加到向量检索引擎
         vector_retrieval.add_texts(texts)
         vector_retrieval.save_index()
+
+        # 同步到聊天用的 QA 引擎
+        _sync_qa_engine_index()
         
         return {"message": f"成功导入 {len(texts)} 条语料"}
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"导入语料失败: {str(e)}")
 

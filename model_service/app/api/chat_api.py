@@ -96,8 +96,8 @@ async def chat(request: ChatRequest):
             # 使用多线程避免阻塞事件循环
             return await asyncio.to_thread(_process)
             
-        # 设置 30 秒超时等待
-        result = await asyncio.wait_for(_do_chat(), timeout=30.0)
+        # 设置超时等待
+        result = await asyncio.wait_for(_do_chat(), timeout=60.0)
         
         return ChatResponse(
             answer=result["answer"],
