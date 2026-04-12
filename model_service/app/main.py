@@ -74,11 +74,13 @@ async def get_service_info():
     return {
         "service_name": "校园问答系统 - 模型服务",
         "version": "1.0.0",
+        "mode": "LLM + 向量检索" if settings.USE_LLM else "纯向量检索",
         "models": [
             {
-                "name": settings.LLM_MODEL_NAME,
+                "name": settings.LLM_MODEL_NAME if settings.USE_LLM else "无（纯向量检索模式）",
                 "device": settings.LLM_DEVICE,
-                "use_quantization": settings.LLM_USE_QUANTIZATION
+                "use_quantization": settings.LLM_USE_QUANTIZATION,
+                "use_llm": settings.USE_LLM
             }
         ],
         "api_prefix": settings.API_PREFIX,
@@ -92,7 +94,10 @@ if __name__ == "__main__":
     logger.info(f"启动模型服务...")
     logger.info(f"服务地址: http://{settings.SERVER_HOST}:{settings.SERVER_PORT}")
     logger.info(f"API文档: http://{settings.SERVER_HOST}:{settings.SERVER_PORT}/docs")
-    logger.info(f"模型: {settings.LLM_MODEL_NAME} (设备: {settings.LLM_DEVICE})")
+    if settings.USE_LLM:
+        logger.info(f"模型: {settings.LLM_MODEL_NAME} (设备: {settings.LLM_DEVICE})")
+    else:
+        logger.info("当前无GPU，使用纯向量检索模式（不加载LLM模型）")
     
     uvicorn.run(
         "model_service.app.main:app",

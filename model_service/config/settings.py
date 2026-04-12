@@ -1,5 +1,6 @@
 # 模型服务层配置文件
 import os
+import torch
 
 class Settings:
     """系统配置类"""
@@ -13,7 +14,8 @@ class Settings:
     LLM_MODEL_NAME = "ZhipuAI/chatglm2-6b-int4"  # 更改为 ModelScope 的缓存模型名称
     LLM_USE_QUANTIZATION = True  # 是否使用量化模型
     LLM_QUANTIZATION_BITS = 4  # 量化位数（4或8）
-    LLM_DEVICE = "cuda"  # 模型运行设备（cpu或cuda）
+    LLM_DEVICE = "cuda" if torch.cuda.is_available() else "cpu"  # 自动检测设备
+    USE_LLM = torch.cuda.is_available()  # 有GPU时使用LLM，无GPU时仅用向量检索
     LLM_MAX_TOKENS = 2048  # 最大生成 token 数
     LLM_TEMPERATURE = 0.7  # 生成温度
     LLM_TOP_P = 0.95  # 核采样参数

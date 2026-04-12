@@ -8,6 +8,7 @@ import asyncio
 from model_service.app.api.knowledge_base_api import SearchResult
 
 from model_service.app.core.qa_engine import QAEngine
+from model_service.config.settings import settings
 
 router = APIRouter(prefix="/chat", tags=["聊天"])
 
@@ -21,10 +22,11 @@ async def get_qa_engine():
     if qa_engine is None:
         try:
             def _init_engine():
-                return QAEngine(llm_config={"use_llm": True})
-            # 创建问答引擎实例，使用配置中指定的参数
-            qa_engine = await asyncio.to_thread(_init_engine)  # 初始加载LLM
-            print("问答引擎（含LLM）初始化成功！")
+                return QAEngine(llm_config={"use_llm": settings.USE_LLM})
+            # 创建问答引擎实例，根据GPU可用性决定是否加载LLM
+            qa_engine = await asyncio.to_thread(_init_engine)
+            mode = "LLM + 向量检索" if settings.USE_LLM else "纯向量检索"
+            print(f"问答引擎初始化成功！当前模式: {mode}")
         except Exception as e:
             print(f"问答引擎初始化失败: {e}")
             raise RuntimeError(f"Failed to initialize QA engine: {str(e)}")

@@ -163,9 +163,9 @@ class QAEngine:
             
             # 确定回答来源
             if use_knowledge_base and knowledge_sources:
-                source = "知识库+LLM"
+                source = "知识库+LLM" if self.llm_manager else "知识库"
             else:
-                source = "LLM"
+                source = "LLM" if self.llm_manager else "知识库"
             
             # 计算置信度
             confidence = self._calculate_confidence(answer, knowledge_sources)
@@ -196,10 +196,12 @@ class QAEngine:
         返回:
             str: 生成的回答
         """
-        # 如果没有LLM，直接返回上下文信息并做规范化
+        # 如果没有LLM（纯向量检索模式），直接返回最匹配的知识库条目
         if not self.llm_manager:
-            raw = " ".join(context[:2]) if context else "暂未查询到相关信息"
-            return self.optimize_answer(raw, context, query)
+            if not context:
+                return "暂未查询到相关信息"
+            # 返回最相关的知识条目，用换行分隔
+            return self.optimize_answer("\n".join(context[:3]), context, query)
 
         # 生成提示词
         prompt = self.generate_prompt(query, context, history)
