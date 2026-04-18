@@ -297,28 +297,62 @@ class LLMManager:
             raise RuntimeError(f"Failed to generate text: {str(e)}")
     
     def finetune_model(self, dataset_path: str, output_dir: str = None):
-        """微调LLM模型
-        
+        """使用LoRA对LLM模型进行微调
+
         参数:
-            dataset_path: 微调数据集路径
-            output_dir: 微调模型保存路径
-        
+            dataset_path: 微调数据集路径(JSON格式, conversation结构)
+            output_dir: 微调后LoRA适配器保存路径
+
         返回:
-            str: 微调模型保存路径
+            tuple: (模型保存路径, 训练日志列表)
         """
         if not self.is_model_loaded:
             raise RuntimeError("LLM model is not loaded")
-        
+
         try:
+            import json as _json
+            from torch.utils.data import Dataset as _Dataset, DataLoader
+
             output_dir = output_dir or settings.FINETUNE_OUTPUT_DIR
-            
+            os.makedirs(output_dir, exist_ok=True)
+
             print(f"正在微调LLM模型，数据集: {dataset_path}")
             print(f"微调结果将保存到: {output_dir}")
-            
-            # 加载数据集
-            dataset = load_dataset("json", data_files=dataset_path)
-            
-            # 配置LoRA参数
+
+            # -------- 1. 加载数据集 --------
+            with open(dataset_path, "r", encoding="utf-8") as f:
+                raw_data = _json.load(f)
+            print(f"加载了 {len(raw_data)} 条训练数据")
+
+            # -------- 2. 预处理：将量化层解压为标准 Linear --------
+            # LoRA 不支持 QuantizedLinear，需要先解压为 nn.Linear
+            import importlib
+            try:
+                q_mod = importlib.import_module(
+                    "transformers_modules.chatglm2_hyphen_6b_hyphen_int4.quantization"
+                )
+                QuantizedLinear = q_mod.QuantizedLinear
+                has_quantized = any(
+                    isinstance(m, QuantizedLinear)
+                    for m in self.model.modules()
+                )
+            except Exception:
+                has_quantized = False
+
+            if has_quantized:
+                print("检测到量化层，正在解压为标准 Linear（LoRA 要求）...")
+                # 先将模型移至 CPU 并释放 GPU 显存，避免 OOM
+                self.model = self.model.to("cpu")
+                torch.cuda.empty_cache()
+                _patch_chatglm_quantization()
+                self.model = _dequantize_model_weights(self.model)
+                # 转为 float16 节省显存（8GB GPU 无法容纳 float32 的 6B 模型）
+                self.model = self.model.half()
+                if torch.cuda.is_available():
+                    self.model = self.model.to("cuda")
+                print("量化层解压完成")
+
+            # -------- 3. 配置LoRA --------
             lora_config = LoraConfig(
                 r=8,
                 lora_alpha=32,
@@ -327,85 +361,124 @@ class LLMManager:
                 bias="none",
                 task_type="CAUSAL_LM"
             )
-            
-            # 创建Peft模型
+
             peft_model = get_peft_model(self.model, lora_config)
             peft_model.print_trainable_parameters()
-            
-            # 设置训练参数
-            training_args = TrainingArguments(
-                output_dir=output_dir,
-                per_device_train_batch_size=settings.FINETUNE_BATCH_SIZE,
-                gradient_accumulation_steps=4,
-                learning_rate=settings.FINETUNE_LEARNING_RATE,
-                num_train_epochs=settings.FINETUNE_EPOCHS,
-                weight_decay=0.01,
-                warmup_ratio=0.05,
-                logging_steps=10,
-                save_strategy="steps",
-                save_steps=100,
-                save_total_limit=3,
-                fp16=True,
-                dataloader_num_workers=4,
-                report_to=["tensorboard"]
-            )
-            
-            # 定义数据处理函数
-            def process_func(example):
-                max_seq_length = 512
-                input_ids, labels = [], []
-                
-                for turn in example["conversation"]:
-                    role = turn["role"]
-                    content = turn["content"]
-                    
-                    # 编码内容
-                    content_ids = self.tokenizer.encode(content)
-                    
-                    if role == "user":
-                        # 用户输入，标签设为-100（不计算损失）
-                        input_ids.extend(content_ids)
-                        labels.extend([-100] * len(content_ids))
-                    else:
-                        # 模型回答，正常计算损失
-                        input_ids.extend(content_ids)
-                        labels.extend(content_ids)
-                
-                # 截断到最大长度
-                if len(input_ids) > max_seq_length:
-                    input_ids = input_ids[:max_seq_length]
-                    labels = labels[:max_seq_length]
-                
-                # 添加结束标记
-                input_ids.append(self.tokenizer.eos_token_id)
-                labels.append(self.tokenizer.eos_token_id)
-                
+
+            # -------- 4. 数据预处理（ChatGLM2 prompt格式） --------
+            tokenizer = self.tokenizer
+            max_seq_length = 512
+
+            processed = []
+            for item in raw_data:
+                conv = item["conversation"]
+                question = conv[0]["content"]
+                answer = conv[1]["content"]
+
+                # 构建ChatGLM2格式的prompt
+                if hasattr(tokenizer, "build_prompt"):
+                    prompt_text = tokenizer.build_prompt(question, history=[])
+                else:
+                    prompt_text = f"[Round 1]\n\n问：{question}\n\n答："
+
+                prompt_ids = tokenizer.encode(prompt_text, add_special_tokens=True)
+                answer_ids = tokenizer.encode(answer, add_special_tokens=False)
+
+                input_ids = prompt_ids + answer_ids
+                labels = [-100] * len(prompt_ids) + answer_ids
+
+                if tokenizer.eos_token_id is not None:
+                    input_ids.append(tokenizer.eos_token_id)
+                    labels.append(tokenizer.eos_token_id)
+
+                input_ids = input_ids[:max_seq_length]
+                labels = labels[:max_seq_length]
+
+                processed.append({"input_ids": input_ids, "labels": labels})
+
+            # -------- 5. 构建DataLoader --------
+            class _FTDataset(_Dataset):
+                def __init__(self, data):
+                    self.data = data
+                def __len__(self):
+                    return len(self.data)
+                def __getitem__(self, idx):
+                    return self.data[idx]
+
+            pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 0
+
+            def _collate(batch):
+                ml = max(len(b["input_ids"]) for b in batch)
+                ids_batch, labels_batch = [], []
+                for b in batch:
+                    pad_len = ml - len(b["input_ids"])
+                    ids_batch.append(b["input_ids"] + [pad_id] * pad_len)
+                    labels_batch.append(b["labels"] + [-100] * pad_len)
                 return {
-                    "input_ids": input_ids,
-                    "labels": labels
+                    "input_ids": torch.tensor(ids_batch, dtype=torch.long),
+                    "labels": torch.tensor(labels_batch, dtype=torch.long),
                 }
-            
-            # 处理数据集
-            tokenized_datasets = dataset.map(
-                process_func,
-                batched=False,
-                remove_columns=dataset["train"].column_names
+
+            dataloader = DataLoader(
+                _FTDataset(processed),
+                batch_size=settings.FINETUNE_BATCH_SIZE,
+                shuffle=True,
+                collate_fn=_collate,
             )
-            
-            # 开始微调训练
+
+            # -------- 6. LoRA训练 --------
+            device = next(peft_model.parameters()).device
+            optimizer = torch.optim.AdamW(
+                [p for p in peft_model.parameters() if p.requires_grad],
+                lr=settings.FINETUNE_LEARNING_RATE,
+                weight_decay=0.01,
+            )
+
+            training_logs = []
             peft_model.train()
-            
-            # 这里简化了训练过程，实际应该使用Trainer API
-            print("微调训练完成！")
-            
-            # 保存微调后的模型
+
+            for epoch in range(settings.FINETUNE_EPOCHS):
+                total_loss = 0.0
+                steps = 0
+                for batch in dataloader:
+                    input_ids = batch["input_ids"].to(device)
+                    labels_t = batch["labels"].to(device)
+
+                    outputs = peft_model(input_ids=input_ids, labels=labels_t)
+                    loss = outputs.loss
+
+                    loss.backward()
+                    torch.nn.utils.clip_grad_norm_(
+                        [p for p in peft_model.parameters() if p.requires_grad], 1.0
+                    )
+                    optimizer.step()
+                    optimizer.zero_grad()
+
+                    total_loss += loss.item()
+                    steps += 1
+
+                    if steps % 5 == 0:
+                        print(f"  Epoch {epoch+1} Step {steps}, Loss: {loss.item():.4f}")
+
+                avg_loss = total_loss / max(steps, 1)
+                training_logs.append({"epoch": epoch + 1, "avg_loss": round(avg_loss, 4)})
+                print(f"Epoch {epoch+1}/{settings.FINETUNE_EPOCHS} 完成, 平均Loss: {avg_loss:.4f}")
+
+            # -------- 7. 保存LoRA适配器 --------
             peft_model.save_pretrained(output_dir)
-            self.tokenizer.save_pretrained(output_dir)
-            
-            print(f"微调模型已保存到: {output_dir}")
-            
-            return output_dir
-            
+            tokenizer.save_pretrained(output_dir)
+
+            log_path = os.path.join(output_dir, "training_log.json")
+            with open(log_path, "w", encoding="utf-8") as f:
+                _json.dump(training_logs, f, ensure_ascii=False, indent=2)
+
+            # 合并LoRA权重到基础模型（使 .chat() 可继续使用）
+            self.model = peft_model.merge_and_unload()
+            self.model = self.model.eval()
+
+            print(f"微调完成！LoRA适配器已保存到: {output_dir}")
+            return output_dir, training_logs
+
         except Exception as e:
             print(f"微调模型失败: {e}")
             raise RuntimeError(f"Failed to finetune model: {str(e)}")

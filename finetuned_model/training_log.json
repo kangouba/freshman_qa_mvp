@@ -1,0 +1,14 @@
+[
+  {
+    "epoch": 1,
+    "avg_loss": 3.9199
+  },
+  {
+    "epoch": 2,
+    "avg_loss": 3.7952
+  },
+  {
+    "epoch": 3,
+    "avg_loss": 3.6005
+  }
+]

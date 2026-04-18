@@ -1,0 +1,4322 @@
+[
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费一年多少钱？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍网络怎么办理？"
+      },
+      {
+        "role": "assistant",
+        "content": "可办理校园网（有线+WiFi），或使用运营商宽带，详见信息化中心通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "大学英语四六级必须考吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分学校要求四级通过才能毕业，六级自愿。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍晚上会断电断网吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "通常晚上11点熄灯但不断电，节假日可能延后。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "挂科了怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "下学期开学前有补考，补考不过需重修。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校快递地址怎么写？"
+      },
+      {
+        "role": "assistant",
+        "content": "XX省XX市XX区XX大学XX校区XX快递驿站，邮编xxxxxx。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有美食街吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校周边通常有美食街或商业广场。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校内有摆渡车吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大型校区有校内公交，免费或收费1元。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到时间是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到时间以录取通知书为准，通常为9月初，请勿提前或延迟。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以申请助学贷款吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可申请生源地信用助学贷款，向户籍所在地教育局咨询，每人每年最高16000元。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "培养方案在哪里看？"
+      },
+      {
+        "role": "assistant",
+        "content": "可在学校教务系统或学院官网下载。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生报到需要带哪些证件？"
+      },
+      {
+        "role": "assistant",
+        "content": "需要携带录取通知书、身份证、高考准考证、一寸/二寸照片若干、团员档案等，具体见录取通知书附件。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以装床帘吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以安装，但军训期间可能要求统一规范，建议入学后再装。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以跨专业选课吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过教务系统在线选课，一般分预选、正选、退补选阶段，注意截止时间。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "大学英语四六级必须考吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分学校要求四级通过才能毕业，六级自愿。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以自己选床位吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数学校按先到先得原则分配，少数由系统随机分配。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍床的尺寸是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "挂科了怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "下学期开学前有补考，补考不过需重修。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍查寝严格吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每周有定期查寝，主要检查卫生和违禁电器，建议保持整洁。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "保研需要什么条件？"
+      },
+      {
+        "role": "assistant",
+        "content": "要求成绩排名前10%-20%，无挂科，通过英语六级，有科研或竞赛经历。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么坐车到学校？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "四级可以免修英语吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "四级达到600分或六级550分可申请免修大学英语。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校有几个食堂？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "从宿舍到教学楼远吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍网络怎么办理？"
+      },
+      {
+        "role": "assistant",
+        "content": "可办理校园网（有线+WiFi），或使用运营商宽带，详见信息化中心通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生体检安排在什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到后一周内统一组织体检，具体时间由校医院通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "户口迁移需要什么材料？"
+      },
+      {
+        "role": "assistant",
+        "content": "自愿迁移户口，需携带户口迁移证、录取通知书复印件、身份证复印件等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校VPN怎么用？"
+      },
+      {
+        "role": "assistant",
+        "content": "访问校内资源需使用VPN，下载客户端并输入学号密码。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园卡丢了怎么补办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍是几人间？"
+      },
+      {
+        "role": "assistant",
+        "content": "一般为4人间或6人间，部分校区有2人间或8人间，具体以学校分配为准。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "挂科了怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "下学期开学前有补考，补考不过需重修。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "教务系统密码忘了怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "有清真窗口吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分高校设有清真食堂或窗口。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么加入学生会？"
+      },
+      {
+        "role": "assistant",
+        "content": "开学后会有纳新宣讲，通过面试即可加入。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生体检安排在什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到后一周内统一组织体检，具体时间由校医院通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "什么时候社团招新？"
+      },
+      {
+        "role": "assistant",
+        "content": "开学后第二周左右，有‘百团大战’招新活动。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以带吹风机、电饭煲吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校具体地址是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体地址见录取通知书，通常为XX市XX区XX路XX号。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到当天家长可以进校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "火车站/机场有接站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到当天学校会在火车站、汽车站设新生接待点，有免费大巴。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "火车站/机场有接站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到当天学校会在火车站、汽车站设新生接待点，有免费大巴。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园网收费吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每月免费一定流量（如20G），超出部分按1元/G计费，也可包月。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "保研需要什么条件？"
+      },
+      {
+        "role": "assistant",
+        "content": "要求成绩排名前10%-20%，无挂科，通过英语六级，有科研或竞赛经历。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生报到需要带哪些证件？"
+      },
+      {
+        "role": "assistant",
+        "content": "需要携带录取通知书、身份证、高考准考证、一寸/二寸照片若干、团员档案等，具体见录取通知书附件。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍晚上会断电断网吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "通常晚上11点熄灯但不断电，节假日可能延后。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "床上用品尺寸多大？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "因故不能按时报到怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以装路由器吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "允许自装路由器，但需避免干扰校园网信号。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学分怎么算？"
+      },
+      {
+        "role": "assistant",
+        "content": "每门课程对应一定学分，毕业要求修满规定总学分（通常150-170分）。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以看急诊吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "夜间有值班医生，紧急情况可拨打校医院急救电话。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "食堂饭菜贵吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "奖学金有哪些？"
+      },
+      {
+        "role": "assistant",
+        "content": "包括国家奖学金（8000元）、国家励志奖学金（5000元）、校级奖学金等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到当天家长可以进校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "什么时候开始实习？"
+      },
+      {
+        "role": "assistant",
+        "content": "不同专业不同，一般在大三或大四进行。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校VPN怎么用？"
+      },
+      {
+        "role": "assistant",
+        "content": "访问校内资源需使用VPN，下载客户端并输入学号密码。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么坐车到学校？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训要剃头吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "男生通常要求短发，女生扎起来即可，不强制剃头。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "辅修学位怎么申请？"
+      },
+      {
+        "role": "assistant",
+        "content": "大二可申请辅修专业，需完成辅修培养计划并缴纳费用，合格后发辅修证书。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍床的尺寸是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍有空调吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分宿舍装有空调，少数老校区可能为风扇，可向后勤处咨询。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "室友可以自己组吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "水电费怎么算？"
+      },
+      {
+        "role": "assistant",
+        "content": "电费按宿舍分摊，水费一般免费或低价，具体看学校政策。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "快递点在哪里？"
+      },
+      {
+        "role": "assistant",
+        "content": "一般设有菜鸟驿站或近邻宝，位于宿舍区附近。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园卡怎么充值？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "参加社团会影响学习吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "合理安排时间即可，建议大一参加1-2个社团。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么缴纳学费？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "绿色通道怎么申请？"
+      },
+      {
+        "role": "assistant",
+        "content": "家庭经济困难新生可先办理入学手续，后申请资助，需提交相关证明。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍有空调吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分宿舍装有空调，少数老校区可能为风扇，可向后勤处咨询。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "绩点怎么计算？"
+      },
+      {
+        "role": "assistant",
+        "content": "绩点=课程学分×成绩系数（90-100为4.0，每降1分减0.1），平均绩点用于评奖保研。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "开学有分班考试吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "部分学校有英语、数学分级考试，用于分快慢班。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以申请助学贷款吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可申请生源地信用助学贷款，向户籍所在地教育局咨询，每人每年最高16000元。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍床的尺寸是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费可以分期付吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以申请助学贷款吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可申请生源地信用助学贷款，向户籍所在地教育局咨询，每人每年最高16000元。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以跨专业选课吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过教务系统在线选课，一般分预选、正选、退补选阶段，注意截止时间。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "遇到诈骗怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "绩点怎么计算？"
+      },
+      {
+        "role": "assistant",
+        "content": "绩点=课程学分×成绩系数（90-100为4.0，每降1分减0.1），平均绩点用于评奖保研。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "辅修学位怎么申请？"
+      },
+      {
+        "role": "assistant",
+        "content": "大二可申请辅修专业，需完成辅修培养计划并缴纳费用，合格后发辅修证书。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校VPN怎么用？"
+      },
+      {
+        "role": "assistant",
+        "content": "访问校内资源需使用VPN，下载客户端并输入学号密码。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "转专业考试难吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数考数学和英语，需提前准备。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么选课？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过教务系统在线选课，一般分预选、正选、退补选阶段，注意截止时间。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校VPN怎么用？"
+      },
+      {
+        "role": "assistant",
+        "content": "访问校内资源需使用VPN，下载客户端并输入学号密码。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园网怎么开通？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过校园网自助服务网站或信息化中心办理，使用学号和身份证后6位登录。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍床的尺寸是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以看急诊吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "夜间有值班医生，紧急情况可拨打校医院急救电话。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "保研需要什么条件？"
+      },
+      {
+        "role": "assistant",
+        "content": "要求成绩排名前10%-20%，无挂科，通过英语六级，有科研或竞赛经历。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校医院在哪里？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训服怎么买？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费包含住宿费和教材费吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训要剃头吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "男生通常要求短发，女生扎起来即可，不强制剃头。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么缴纳学费？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "遇到诈骗怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园网收费吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每月免费一定流量（如20G），超出部分按1元/G计费，也可包月。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校医院上班时间？"
+      },
+      {
+        "role": "assistant",
+        "content": "门诊8:00-17:30，急诊24小时。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "食堂营业时间到几点？"
+      },
+      {
+        "role": "assistant",
+        "content": "早餐6:30-9:00，午餐11:00-13:30，晚餐17:00-19:30，部分有夜宵。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费可以分期付吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有地铁站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "请查询当地地铁线路图，部分高校门口就有地铁站。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费包含住宿费和教材费吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "培养方案在哪里看？"
+      },
+      {
+        "role": "assistant",
+        "content": "可在学校教务系统或学院官网下载。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "食堂饭菜贵吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "从宿舍到教学楼远吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到时间是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到时间以录取通知书为准，通常为9月初，请勿提前或延迟。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费可以分期付吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "火车站/机场有接站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到当天学校会在火车站、汽车站设新生接待点，有免费大巴。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么缴纳学费？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "银行卡需要自己办还是学校统一发？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校通常会统一发放一张银行卡用于学费代扣和奖助学金发放。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校快递地址怎么写？"
+      },
+      {
+        "role": "assistant",
+        "content": "XX省XX市XX区XX大学XX校区XX快递驿站，邮编xxxxxx。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么申请调换宿舍？"
+      },
+      {
+        "role": "assistant",
+        "content": "需向辅导员提交申请，说明理由，学校会根据空床位情况调整。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生体检安排在什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到后一周内统一组织体检，具体时间由校医院通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校快递地址怎么写？"
+      },
+      {
+        "role": "assistant",
+        "content": "XX省XX市XX区XX大学XX校区XX快递驿站，邮编xxxxxx。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校内可以骑电动车吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数高校禁止学生骑电动车，允许骑自行车。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训多久？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "辅修学位怎么申请？"
+      },
+      {
+        "role": "assistant",
+        "content": "大二可申请辅修专业，需完成辅修培养计划并缴纳费用，合格后发辅修证书。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "火车站/机场有接站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到当天学校会在火车站、汽车站设新生接待点，有免费大巴。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生报到需要带哪些证件？"
+      },
+      {
+        "role": "assistant",
+        "content": "需要携带录取通知书、身份证、高考准考证、一寸/二寸照片若干、团员档案等，具体见录取通知书附件。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以带吹风机、电饭煲吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园网收费吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每月免费一定流量（如20G），超出部分按1元/G计费，也可包月。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以带吹风机、电饭煲吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "食堂饭菜贵吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "培养方案在哪里看？"
+      },
+      {
+        "role": "assistant",
+        "content": "可在学校教务系统或学院官网下载。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么选课？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过教务系统在线选课，一般分预选、正选、退补选阶段，注意截止时间。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训服怎么买？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "有哪些有趣的社团？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "需要办医保吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "入学时统一参保，费用已包含在学费中（或单独缴纳）。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "床上用品尺寸多大？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学分怎么算？"
+      },
+      {
+        "role": "assistant",
+        "content": "每门课程对应一定学分，毕业要求修满规定总学分（通常150-170分）。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "档案怎么转交？"
+      },
+      {
+        "role": "assistant",
+        "content": "档案一般由原学校邮寄或自带，自带者需保持密封完整，报到时交至学院。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有美食街吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校周边通常有美食街或商业广场。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么加入学生会？"
+      },
+      {
+        "role": "assistant",
+        "content": "开学后会有纳新宣讲，通过面试即可加入。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校VPN怎么用？"
+      },
+      {
+        "role": "assistant",
+        "content": "访问校内资源需使用VPN，下载客户端并输入学号密码。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学分怎么算？"
+      },
+      {
+        "role": "assistant",
+        "content": "每门课程对应一定学分，毕业要求修满规定总学分（通常150-170分）。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "照片需要准备几寸的？什么底色？"
+      },
+      {
+        "role": "assistant",
+        "content": "建议准备一寸白底/蓝底照片8张，二寸4张，同时保留电子版。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生报到需要带哪些证件？"
+      },
+      {
+        "role": "assistant",
+        "content": "需要携带录取通知书、身份证、高考准考证、一寸/二寸照片若干、团员档案等，具体见录取通知书附件。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到时间是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到时间以录取通知书为准，通常为9月初，请勿提前或延迟。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "参加社团会影响学习吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "合理安排时间即可，建议大一参加1-2个社团。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校内有摆渡车吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大型校区有校内公交，免费或收费1元。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "挂科了怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "下学期开学前有补考，补考不过需重修。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到当天家长可以进校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "参加社团会影响学习吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "合理安排时间即可，建议大一参加1-2个社团。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校有几个食堂？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "绿色通道怎么申请？"
+      },
+      {
+        "role": "assistant",
+        "content": "家庭经济困难新生可先办理入学手续，后申请资助，需提交相关证明。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园网怎么开通？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过校园网自助服务网站或信息化中心办理，使用学号和身份证后6位登录。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训要剃头吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "男生通常要求短发，女生扎起来即可，不强制剃头。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "保研需要什么条件？"
+      },
+      {
+        "role": "assistant",
+        "content": "要求成绩排名前10%-20%，无挂科，通过英语六级，有科研或竞赛经历。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有地铁站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "请查询当地地铁线路图，部分高校门口就有地铁站。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生体检安排在什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到后一周内统一组织体检，具体时间由校医院通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到时间是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到时间以录取通知书为准，通常为9月初，请勿提前或延迟。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近酒店推荐"
+      },
+      {
+        "role": "assistant",
+        "content": "如XX酒店、XX宾馆，距离学校步行10分钟。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训可以请假吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "因病可凭医院证明申请观训或缓训。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "食堂营业时间到几点？"
+      },
+      {
+        "role": "assistant",
+        "content": "早餐6:30-9:00，午餐11:00-13:30，晚餐17:00-19:30，部分有夜宵。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "食堂支持微信支付宝吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数食堂支持微信/支付宝，也可用校园卡。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园里有共享单车吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "校内一般有美团、哈啰等共享单车，指定区域停放。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以提前寄行李到学校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以，但注意保管好快递单号，报到后去驿站领取。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍是几人间？"
+      },
+      {
+        "role": "assistant",
+        "content": "一般为4人间或6人间，部分校区有2人间或8人间，具体以学校分配为准。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训要剃头吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "男生通常要求短发，女生扎起来即可，不强制剃头。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校周边有什么公交线路？"
+      },
+      {
+        "role": "assistant",
+        "content": "可搜索XX市公交查询，校门口通常有多个公交站点。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍查寝严格吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每周有定期查寝，主要检查卫生和违禁电器，建议保持整洁。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以申请助学贷款吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可申请生源地信用助学贷款，向户籍所在地教育局咨询，每人每年最高16000元。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园里有共享单车吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "校内一般有美团、哈啰等共享单车，指定区域停放。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍有空调吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分宿舍装有空调，少数老校区可能为风扇，可向后勤处咨询。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "什么时候开始实习？"
+      },
+      {
+        "role": "assistant",
+        "content": "不同专业不同，一般在大三或大四进行。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以叫外卖吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以，但需到校门口自取，部分学校允许外卖骑手入校。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "银行卡需要自己办还是学校统一发？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校通常会统一发放一张银行卡用于学费代扣和奖助学金发放。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校邮箱怎么激活？"
+      },
+      {
+        "role": "assistant",
+        "content": "登录学校邮件系统，按提示激活，格式为学号@学校域名。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以看急诊吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "夜间有值班医生，紧急情况可拨打校医院急救电话。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "室友可以自己组吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "照片需要准备几寸的？什么底色？"
+      },
+      {
+        "role": "assistant",
+        "content": "建议准备一寸白底/蓝底照片8张，二寸4张，同时保留电子版。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生入学教育是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "入学教育通常在报到后第一周进行，包括校史校规、安全教育等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "奖学金有哪些？"
+      },
+      {
+        "role": "assistant",
+        "content": "包括国家奖学金（8000元）、国家励志奖学金（5000元）、校级奖学金等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园卡丢了怎么补办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "什么时候开始实习？"
+      },
+      {
+        "role": "assistant",
+        "content": "不同专业不同，一般在大三或大四进行。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到时间是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到时间以录取通知书为准，通常为9月初，请勿提前或延迟。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "床上用品尺寸多大？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园卡丢了怎么补办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么加入学生会？"
+      },
+      {
+        "role": "assistant",
+        "content": "开学后会有纳新宣讲，通过面试即可加入。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "开学有分班考试吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "部分学校有英语、数学分级考试，用于分快慢班。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "培养方案在哪里看？"
+      },
+      {
+        "role": "assistant",
+        "content": "可在学校教务系统或学院官网下载。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以申请助学贷款吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可申请生源地信用助学贷款，向户籍所在地教育局咨询，每人每年最高16000元。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "大一有哪些必修课？"
+      },
+      {
+        "role": "assistant",
+        "content": "大一通常包括高等数学、大学英语、计算机基础、思政类课程、体育等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以提前寄行李到学校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以，但注意保管好快递单号，报到后去驿站领取。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训累不累？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "档案怎么转交？"
+      },
+      {
+        "role": "assistant",
+        "content": "档案一般由原学校邮寄或自带，自带者需保持密封完整，报到时交至学院。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到流程是怎样的？"
+      },
+      {
+        "role": "assistant",
+        "content": "通常为：学院报到注册→领取校园卡→宿舍分配→体检→购买军训服装等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "银行卡需要自己办还是学校统一发？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校通常会统一发放一张银行卡用于学费代扣和奖助学金发放。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "培养方案在哪里看？"
+      },
+      {
+        "role": "assistant",
+        "content": "可在学校教务系统或学院官网下载。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到时间是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到时间以录取通知书为准，通常为9月初，请勿提前或延迟。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "开学有分班考试吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "部分学校有英语、数学分级考试，用于分快慢班。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "档案怎么转交？"
+      },
+      {
+        "role": "assistant",
+        "content": "档案一般由原学校邮寄或自带，自带者需保持密封完整，报到时交至学院。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学分怎么算？"
+      },
+      {
+        "role": "assistant",
+        "content": "每门课程对应一定学分，毕业要求修满规定总学分（通常150-170分）。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍床的尺寸是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "食堂支持微信支付宝吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数食堂支持微信/支付宝，也可用校园卡。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "家长住宿哪里方便？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校周边有快捷酒店，建议提前预订。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "家长住宿哪里方便？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校周边有快捷酒店，建议提前预订。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校有几个食堂？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "保研需要什么条件？"
+      },
+      {
+        "role": "assistant",
+        "content": "要求成绩排名前10%-20%，无挂科，通过英语六级，有科研或竞赛经历。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校VPN怎么用？"
+      },
+      {
+        "role": "assistant",
+        "content": "访问校内资源需使用VPN，下载客户端并输入学号密码。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "银行卡需要自己办还是学校统一发？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校通常会统一发放一张银行卡用于学费代扣和奖助学金发放。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费可以分期付吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以看急诊吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "夜间有值班医生，紧急情况可拨打校医院急救电话。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生体检安排在什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到后一周内统一组织体检，具体时间由校医院通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍有空调吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分宿舍装有空调，少数老校区可能为风扇，可向后勤处咨询。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "需要办医保吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "入学时统一参保，费用已包含在学费中（或单独缴纳）。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有地铁站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "请查询当地地铁线路图，部分高校门口就有地铁站。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "绿色通道怎么申请？"
+      },
+      {
+        "role": "assistant",
+        "content": "家庭经济困难新生可先办理入学手续，后申请资助，需提交相关证明。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "什么时候开始实习？"
+      },
+      {
+        "role": "assistant",
+        "content": "不同专业不同，一般在大三或大四进行。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以自己选床位吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数学校按先到先得原则分配，少数由系统随机分配。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以提前寄行李到学校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以，但注意保管好快递单号，报到后去驿站领取。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "银行卡需要自己办还是学校统一发？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校通常会统一发放一张银行卡用于学费代扣和奖助学金发放。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍有独立卫生间吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以申请助学贷款吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可申请生源地信用助学贷款，向户籍所在地教育局咨询，每人每年最高16000元。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费包含住宿费和教材费吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以装路由器吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "允许自装路由器，但需避免干扰校园网信号。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以自己成立社团吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "需找指导老师，提交社团章程到校团委审批。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以提前寄行李到学校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以，但注意保管好快递单号，报到后去驿站领取。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以跨专业选课吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过教务系统在线选课，一般分预选、正选、退补选阶段，注意截止时间。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "食堂营业时间到几点？"
+      },
+      {
+        "role": "assistant",
+        "content": "早餐6:30-9:00，午餐11:00-13:30，晚餐17:00-19:30，部分有夜宵。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "挂科了怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "下学期开学前有补考，补考不过需重修。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有地铁站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "请查询当地地铁线路图，部分高校门口就有地铁站。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "有哪些有趣的社团？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍床的尺寸是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以装路由器吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "允许自装路由器，但需避免干扰校园网信号。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "绿色通道怎么申请？"
+      },
+      {
+        "role": "assistant",
+        "content": "家庭经济困难新生可先办理入学手续，后申请资助，需提交相关证明。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园卡怎么充值？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园卡丢了怎么补办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么选课？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过教务系统在线选课，一般分预选、正选、退补选阶段，注意截止时间。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校周边有什么公交线路？"
+      },
+      {
+        "role": "assistant",
+        "content": "可搜索XX市公交查询，校门口通常有多个公交站点。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "奖学金有哪些？"
+      },
+      {
+        "role": "assistant",
+        "content": "包括国家奖学金（8000元）、国家励志奖学金（5000元）、校级奖学金等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校具体地址是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体地址见录取通知书，通常为XX市XX区XX路XX号。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "四级可以免修英语吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "四级达到600分或六级550分可申请免修大学英语。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "大一有哪些必修课？"
+      },
+      {
+        "role": "assistant",
+        "content": "大一通常包括高等数学、大学英语、计算机基础、思政类课程、体育等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍是几人间？"
+      },
+      {
+        "role": "assistant",
+        "content": "一般为4人间或6人间，部分校区有2人间或8人间，具体以学校分配为准。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "有哪些有趣的社团？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园网收费吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每月免费一定流量（如20G），超出部分按1元/G计费，也可包月。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "食堂支持微信支付宝吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数食堂支持微信/支付宝，也可用校园卡。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园网怎么开通？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过校园网自助服务网站或信息化中心办理，使用学号和身份证后6位登录。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "大学英语四六级必须考吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分学校要求四级通过才能毕业，六级自愿。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "奖学金有哪些？"
+      },
+      {
+        "role": "assistant",
+        "content": "包括国家奖学金（8000元）、国家励志奖学金（5000元）、校级奖学金等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以叫外卖吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以，但需到校门口自取，部分学校允许外卖骑手入校。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校内有摆渡车吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大型校区有校内公交，免费或收费1元。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以自己选床位吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数学校按先到先得原则分配，少数由系统随机分配。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍晚上会断电断网吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "通常晚上11点熄灯但不断电，节假日可能延后。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么选课？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过教务系统在线选课，一般分预选、正选、退补选阶段，注意截止时间。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "家长住宿哪里方便？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校周边有快捷酒店，建议提前预订。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到地点在哪里？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到地点在学校主校区体育馆/各学院迎新点，具体见学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费可以分期付吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "保研需要什么条件？"
+      },
+      {
+        "role": "assistant",
+        "content": "要求成绩排名前10%-20%，无挂科，通过英语六级，有科研或竞赛经历。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园网怎么开通？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过校园网自助服务网站或信息化中心办理，使用学号和身份证后6位登录。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "转专业考试难吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数考数学和英语，需提前准备。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生报到需要带哪些证件？"
+      },
+      {
+        "role": "assistant",
+        "content": "需要携带录取通知书、身份证、高考准考证、一寸/二寸照片若干、团员档案等，具体见录取通知书附件。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以自己选床位吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数学校按先到先得原则分配，少数由系统随机分配。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训累不累？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍查寝严格吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每周有定期查寝，主要检查卫生和违禁电器，建议保持整洁。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园卡初始密码是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "有清真窗口吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分高校设有清真食堂或窗口。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "家长开车能进校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到当天允许进校，但车位有限，建议停校外停车场。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以装床帘吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以安装，但军训期间可能要求统一规范，建议入学后再装。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "银行卡需要自己办还是学校统一发？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校通常会统一发放一张银行卡用于学费代扣和奖助学金发放。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍床的尺寸是多少？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "培养方案在哪里看？"
+      },
+      {
+        "role": "assistant",
+        "content": "可在学校教务系统或学院官网下载。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以自己成立社团吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "需找指导老师，提交社团章程到校团委审批。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "大学英语四六级必须考吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分学校要求四级通过才能毕业，六级自愿。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "档案怎么转交？"
+      },
+      {
+        "role": "assistant",
+        "content": "档案一般由原学校邮寄或自带，自带者需保持密封完整，报到时交至学院。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍查寝严格吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每周有定期查寝，主要检查卫生和违禁电器，建议保持整洁。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到地点在哪里？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到地点在学校主校区体育馆/各学院迎新点，具体见学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "因故不能按时报到怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍是几人间？"
+      },
+      {
+        "role": "assistant",
+        "content": "一般为4人间或6人间，部分校区有2人间或8人间，具体以学校分配为准。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "家庭经济困难认定需要什么材料？"
+      },
+      {
+        "role": "assistant",
+        "content": "需要填写家庭经济困难认定申请表，并附上低保证、特困证明等材料。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校内有摆渡车吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大型校区有校内公交，免费或收费1元。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校医院上班时间？"
+      },
+      {
+        "role": "assistant",
+        "content": "门诊8:00-17:30，急诊24小时。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么缴纳学费？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有地铁站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "请查询当地地铁线路图，部分高校门口就有地铁站。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以转专业吗？条件是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "大一下学期可申请，要求成绩排名前列且无挂科，具体看各学院接收条件。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以装路由器吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "允许自装路由器，但需避免干扰校园网信号。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园卡怎么充值？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么缴纳学费？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "因故不能按时报到怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍是几人间？"
+      },
+      {
+        "role": "assistant",
+        "content": "一般为4人间或6人间，部分校区有2人间或8人间，具体以学校分配为准。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "家庭经济困难认定需要什么材料？"
+      },
+      {
+        "role": "assistant",
+        "content": "需要填写家庭经济困难认定申请表，并附上低保证、特困证明等材料。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到时间是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到时间以录取通知书为准，通常为9月初，请勿提前或延迟。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有美食街吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校周边通常有美食街或商业广场。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有地铁站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "请查询当地地铁线路图，部分高校门口就有地铁站。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以转专业吗？条件是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "大一下学期可申请，要求成绩排名前列且无挂科，具体看各学院接收条件。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有地铁站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "请查询当地地铁线路图，部分高校门口就有地铁站。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "家长开车能进校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到当天允许进校，但车位有限，建议停校外停车场。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校具体地址是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体地址见录取通知书，通常为XX市XX区XX路XX号。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "绿色通道怎么申请？"
+      },
+      {
+        "role": "assistant",
+        "content": "家庭经济困难新生可先办理入学手续，后申请资助，需提交相关证明。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以提前一天到校报到吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍查寝严格吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每周有定期查寝，主要检查卫生和违禁电器，建议保持整洁。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "火车站/机场有接站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到当天学校会在火车站、汽车站设新生接待点，有免费大巴。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "床上用品尺寸多大？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以转专业吗？条件是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "大一下学期可申请，要求成绩排名前列且无挂科，具体看各学院接收条件。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费一年多少钱？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "床上用品尺寸多大？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "教务系统密码忘了怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "照片需要准备几寸的？什么底色？"
+      },
+      {
+        "role": "assistant",
+        "content": "建议准备一寸白底/蓝底照片8张，二寸4张，同时保留电子版。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园网收费吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每月免费一定流量（如20G），超出部分按1元/G计费，也可包月。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到当天家长可以进校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以提前一天到校报到吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "辅修学位怎么申请？"
+      },
+      {
+        "role": "assistant",
+        "content": "大二可申请辅修专业，需完成辅修培养计划并缴纳费用，合格后发辅修证书。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "有清真窗口吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分高校设有清真食堂或窗口。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校邮箱怎么激活？"
+      },
+      {
+        "role": "assistant",
+        "content": "登录学校邮件系统，按提示激活，格式为学号@学校域名。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到流程是怎样的？"
+      },
+      {
+        "role": "assistant",
+        "content": "通常为：学院报到注册→领取校园卡→宿舍分配→体检→购买军训服装等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍查寝严格吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "每周有定期查寝，主要检查卫生和违禁电器，建议保持整洁。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校医院上班时间？"
+      },
+      {
+        "role": "assistant",
+        "content": "门诊8:00-17:30，急诊24小时。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "食堂饭菜贵吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以提前一天到校报到吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训多久？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "户口迁移需要什么材料？"
+      },
+      {
+        "role": "assistant",
+        "content": "自愿迁移户口，需携带户口迁移证、录取通知书复印件、身份证复印件等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近酒店推荐"
+      },
+      {
+        "role": "assistant",
+        "content": "如XX酒店、XX宾馆，距离学校步行10分钟。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以装床帘吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以安装，但军训期间可能要求统一规范，建议入学后再装。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以叫外卖吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以，但需到校门口自取，部分学校允许外卖骑手入校。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训可以请假吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "因病可凭医院证明申请观训或缓训。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费包含住宿费和教材费吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以自己成立社团吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "需找指导老师，提交社团章程到校团委审批。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以带吹风机、电饭煲吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍晚上会断电断网吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "通常晚上11点熄灯但不断电，节假日可能延后。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费包含住宿费和教材费吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍可以自己选床位吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数学校按先到先得原则分配，少数由系统随机分配。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校内可以骑电动车吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数高校禁止学生骑电动车，允许骑自行车。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以申请助学贷款吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可申请生源地信用助学贷款，向户籍所在地教育局咨询，每人每年最高16000元。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园卡怎么充值？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么缴纳学费？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校具体地址是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体地址见录取通知书，通常为XX市XX区XX路XX号。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "遇到诈骗怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校内有摆渡车吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大型校区有校内公交，免费或收费1元。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "是否需要自带被褥？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校一般提供统一购买服务，也可自带。床铺尺寸多为0.9m×2m。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍网络怎么办理？"
+      },
+      {
+        "role": "assistant",
+        "content": "可办理校园网（有线+WiFi），或使用运营商宽带，详见信息化中心通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校具体地址是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体地址见录取通知书，通常为XX市XX区XX路XX号。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校内可以骑电动车吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "多数高校禁止学生骑电动车，允许骑自行车。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么申请调换宿舍？"
+      },
+      {
+        "role": "assistant",
+        "content": "需向辅导员提交申请，说明理由，学校会根据空床位情况调整。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到时间是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到时间以录取通知书为准，通常为9月初，请勿提前或延迟。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校快递地址怎么写？"
+      },
+      {
+        "role": "assistant",
+        "content": "XX省XX市XX区XX大学XX校区XX快递驿站，邮编xxxxxx。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "什么时候社团招新？"
+      },
+      {
+        "role": "assistant",
+        "content": "开学后第二周左右，有‘百团大战’招新活动。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费一年多少钱？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "大一有哪些必修课？"
+      },
+      {
+        "role": "assistant",
+        "content": "大一通常包括高等数学、大学英语、计算机基础、思政类课程、体育等。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学费一年多少钱？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "因故不能按时报到怎么办？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "参加社团会影响学习吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "合理安排时间即可，建议大一参加1-2个社团。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训累不累？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "银行卡需要自己办还是学校统一发？"
+      },
+      {
+        "role": "assistant",
+        "content": "学校通常会统一发放一张银行卡用于学费代扣和奖助学金发放。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训可以请假吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "因病可凭医院证明申请观训或缓训。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校附近有地铁站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "请查询当地地铁线路图，部分高校门口就有地铁站。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "军训要剃头吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "男生通常要求短发，女生扎起来即可，不强制剃头。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以提前寄行李到学校吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以，但注意保管好快递单号，报到后去驿站领取。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "火车站/机场有接站吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到当天学校会在火车站、汽车站设新生接待点，有免费大巴。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校有几个食堂？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "新生入学教育是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "入学教育通常在报到后第一周进行，包括校史校规、安全教育等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍是几人间？"
+      },
+      {
+        "role": "assistant",
+        "content": "一般为4人间或6人间，部分校区有2人间或8人间，具体以学校分配为准。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么选课？"
+      },
+      {
+        "role": "assistant",
+        "content": "通过教务系统在线选课，一般分预选、正选、退补选阶段，注意截止时间。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "录取通知书丢了还能报到吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "报到时间是什么时候？"
+      },
+      {
+        "role": "assistant",
+        "content": "报到时间以录取通知书为准，通常为9月初，请勿提前或延迟。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "辅修学位怎么申请？"
+      },
+      {
+        "role": "assistant",
+        "content": "大二可申请辅修专业，需完成辅修培养计划并缴纳费用，合格后发辅修证书。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "奖学金有哪些？"
+      },
+      {
+        "role": "assistant",
+        "content": "包括国家奖学金（8000元）、国家励志奖学金（5000元）、校级奖学金等。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "学校周边有什么公交线路？"
+      },
+      {
+        "role": "assistant",
+        "content": "可搜索XX市公交查询，校门口通常有多个公交站点。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "宿舍有空调吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "大部分宿舍装有空调，少数老校区可能为风扇，可向后勤处咨询。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "可以提前一天到校报到吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。（更多详情请关注学校官方渠道）"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "怎么缴纳学费？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "校园卡怎么充值？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "培养方案在哪里看？"
+      },
+      {
+        "role": "assistant",
+        "content": "可在学校教务系统或学院官网下载。"
+      }
+    ]
+  },
+  {
+    "conversation": [
+      {
+        "role": "user",
+        "content": "录取通知书丢了还能报到吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "具体信息请咨询辅导员或查看学校官网通知。"
+      }
+    ]
+  }
+]
